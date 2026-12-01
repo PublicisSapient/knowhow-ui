@@ -30,14 +30,14 @@ import { PebCalculatorComponent } from '../dashboard/peb-calculator/peb-calculat
 })
 export class AppInitializerService {
   constructor(
-    private sharedService: SharedService,
-    private httpService: HttpService,
-    private router: Router,
-    private featureToggleService: FeatureFlagsService,
-    private http: HttpClient,
-    private route: ActivatedRoute,
+    private readonly sharedService: SharedService,
+    private readonly httpService: HttpService,
+    private readonly router: Router,
+    private readonly featureToggleService: FeatureFlagsService,
+    private readonly http: HttpClient,
+    private readonly route: ActivatedRoute,
     private readonly ga: AnalyticsService,
-    private helperService: HelperService,
+    private readonly helperService: HelperService,
   ) {}
   commonRoutes: Routes = [
     { path: '', redirectTo: 'iteration', pathMatch: 'full' },

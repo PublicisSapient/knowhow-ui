@@ -47,13 +47,13 @@ export class HeaderComponent implements OnInit {
   configDetails: object = {};
 
   constructor(
-    private httpService: HttpService,
+    private readonly httpService: HttpService,
     public sharedService: SharedService,
-    private getAuthorizationService: GetAuthorizationService,
+    private readonly getAuthorizationService: GetAuthorizationService,
     public router: Router,
-    private helperService: HelperService,
-    private featureFlagService: FeatureFlagsService,
-    private messageService: MessageService,
+    private readonly helperService: HelperService,
+    private readonly featureFlagService: FeatureFlagsService,
+    private readonly messageService: MessageService,
   ) {}
 
   ngOnInit() {

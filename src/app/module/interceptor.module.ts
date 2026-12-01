@@ -39,11 +39,11 @@ declare let $: any;
 @Injectable()
 export class HttpsRequestInterceptor implements HttpInterceptor {
   constructor(
-    private getAuth: GetAuthService,
-    private router: Router,
-    private route: ActivatedRoute,
-    private service: SharedService,
-    private httpService: HttpService,
+    private readonly getAuth: GetAuthService,
+    private readonly router: Router,
+    private readonly route: ActivatedRoute,
+    private readonly service: SharedService,
+    private readonly httpService: HttpService,
   ) {}
 
   intercept(

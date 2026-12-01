@@ -7,7 +7,7 @@ import { HelperService } from 'src/app/services/helper.service';
   styleUrls: ['./unauthorised-access.component.css'],
 })
 export class UnauthorisedAccessComponent {
-  constructor(private helperService: HelperService) {}
+  constructor(private readonly helperService: HelperService) {}
 
   reloadApp() {
     this.helperService.windowReload();
