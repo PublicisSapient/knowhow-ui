@@ -199,16 +199,16 @@ export class KpiCardV2Component implements OnInit, OnChanges {
 
   constructor(
     public service: SharedService,
-    private http: HttpService,
-    private authService: GetAuthorizationService,
-    private analytics: AnalyticsService,
-    private renderer: Renderer2,
+    private readonly http: HttpService,
+    private readonly authService: GetAuthorizationService,
+    private readonly analytics: AnalyticsService,
+    private readonly renderer: Renderer2,
     public dialogService: DialogService,
-    private kpiHelperService: KpiHelperService,
-    private helperService: HelperService,
-    private messageService: MessageService,
-    private featureFlagService: FeatureFlagsService,
-    private cdr: ChangeDetectorRef,
+    private readonly kpiHelperService: KpiHelperService,
+    private readonly helperService: HelperService,
+    private readonly messageService: MessageService,
+    private readonly featureFlagService: FeatureFlagsService,
+    private readonly cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {

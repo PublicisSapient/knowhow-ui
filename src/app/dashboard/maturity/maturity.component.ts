@@ -88,12 +88,12 @@ export class MaturityComponent implements OnInit, OnDestroy {
   queryParamsSubscription!: Subscription;
   refreshCounter = 0;
   constructor(
-    private service: SharedService,
-    private httpService: HttpService,
-    private helperService: HelperService,
-    private router: Router,
-    private route: ActivatedRoute,
-    private location: Location,
+    private readonly service: SharedService,
+    private readonly httpService: HttpService,
+    private readonly helperService: HelperService,
+    private readonly router: Router,
+    private readonly route: ActivatedRoute,
+    private readonly location: Location,
   ) {
     this.subscription.push(
       this.service.globalDashConfigData.subscribe((globalConfig) => {

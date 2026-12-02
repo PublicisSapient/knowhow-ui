@@ -68,14 +68,14 @@ export class PebCalculatorComponent implements OnInit, OnDestroy {
   selectedType: string;
 
   constructor(
-    private fb: FormBuilder,
+    private readonly fb: FormBuilder,
     public sharedService: SharedService,
     public httpService: HttpService,
-    private datePipe: DatePipe,
-    private dynamicCurrencyPipe: DynamicCurrencyPipe,
-    private route: ActivatedRoute,
-    private location: Location,
-    private cdr: ChangeDetectorRef,
+    private readonly datePipe: DatePipe,
+    private readonly dynamicCurrencyPipe: DynamicCurrencyPipe,
+    private readonly route: ActivatedRoute,
+    private readonly location: Location,
+    private readonly cdr: ChangeDetectorRef,
     private readonly metricsService: MetricsService,
   ) {
     this.userCurrency = 'EUR'; // Default to EUR, but keep detectCurrency for future use

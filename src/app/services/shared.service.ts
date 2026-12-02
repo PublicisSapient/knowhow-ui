@@ -44,7 +44,7 @@ export class SharedService {
   public dashConfigData;
   iterationConfigData = new BehaviorSubject({});
   kpiListNewOrder = new BehaviorSubject([]);
-  private subject = new Subject<any>();
+  private readonly subject = new Subject<any>();
   private accountType;
   private selectedProject;
   private selectedToolConfig;
@@ -151,17 +151,19 @@ export class SharedService {
   sprintGoalSUmmerizeData: any = {};
   CACHE_KEY = 'sprintGoalSummaryCache';
 
-  private searchQueryBSubject = new BehaviorSubject<any>(null);
+  private readonly searchQueryBSubject = new BehaviorSubject<any>(null);
   public searchQuery$ = this.searchQueryBSubject.asObservable();
 
-  private pebDataSubject = new BehaviorSubject<any>(null);
+  private readonly pebDataSubject = new BehaviorSubject<any>(null);
   public pebData$ = this.pebDataSubject.asObservable();
-  private PEBData = {};
+  private readonly PEBData = {};
   private pebDataCache: { [key: string]: any } = {};
   kpiPostData: object = {};
   kpiPostJenkinsData: object = {};
 
-  private flagMultilineChartSubject = new BehaviorSubject<boolean>(false);
+  private readonly flagMultilineChartSubject = new BehaviorSubject<boolean>(
+    false,
+  );
   // Observable for components to subscribe to
   flag$ = this.flagMultilineChartSubject.asObservable();
   appendKpiList: Array<any> = [];
@@ -171,16 +173,17 @@ export class SharedService {
   kpiPostZypherData: any;
   configData: any;
 
-  private recommendationsPortalSubject = new BehaviorSubject<Portal<any>>(null);
+  private readonly recommendationsPortalSubject =
+    new BehaviorSubject<Portal<any> | null>(null);
   recommendationsPortal$ = this.recommendationsPortalSubject.asObservable();
   listOfProjectsSubject: any[];
   projectDetails: any;
   currentProject: any;
 
   constructor(
-    private router: Router,
-    private route: ActivatedRoute,
-    private injector: Injector,
+    private readonly router: Router,
+    private readonly route: ActivatedRoute,
+    private readonly injector: Injector,
   ) {
     this.passDataToDashboard = new EventEmitter();
     this.globalDashConfigData = new EventEmitter();

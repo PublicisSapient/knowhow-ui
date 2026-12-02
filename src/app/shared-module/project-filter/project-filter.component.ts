@@ -61,12 +61,12 @@ export class ProjectFilterComponent implements OnInit, OnChanges {
   filteredSuggestions: { [hierarchyLevelId: string]: any[] } = {};
 
   constructor(
-    private httpService: HttpService,
-    private service: SharedService,
-    private messageService: MessageService,
-    private helper: HelperService,
-    private authService: GetAuthorizationService,
-    private router: Router,
+    private readonly httpService: HttpService,
+    private readonly service: SharedService,
+    private readonly messageService: MessageService,
+    private readonly helper: HelperService,
+    private readonly authService: GetAuthorizationService,
+    private readonly router: Router,
   ) {}
 
   ngOnInit(): void {

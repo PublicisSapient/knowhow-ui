@@ -184,7 +184,7 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
   selectedDataTypeForFlowEfficiency = { name: 'Aggregated', code: 'AGT' };
   private kpi202WorkflowOrderFetched = false;
 
-  private destroy$ = new Subject<void>();
+  private readonly destroy$ = new Subject<void>();
   @ViewChild('recommendationsComponent', { read: ElementRef })
   recommendationsComponent: ElementRef;
   floatingRecommendation: boolean = false;
@@ -250,15 +250,15 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
 
   constructor(
     public service: SharedService,
-    private httpService: HttpService,
+    private readonly httpService: HttpService,
     public helperService: HelperService,
-    private route: ActivatedRoute,
-    private excelService: ExcelService,
-    private cdr: ChangeDetectorRef,
-    private router: Router,
-    private location: Location,
-    private renderer2: Renderer2,
-    private viewContainerRef: ViewContainerRef,
+    private readonly route: ActivatedRoute,
+    private readonly excelService: ExcelService,
+    private readonly cdr: ChangeDetectorRef,
+    private readonly router: Router,
+    private readonly location: Location,
+    private readonly renderer2: Renderer2,
+    private readonly viewContainerRef: ViewContainerRef,
     private readonly featureFlagService: FeatureFlagsService,
   ) {}
 

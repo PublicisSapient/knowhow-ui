@@ -154,14 +154,14 @@ export class FilterNewComponent implements OnInit, OnDestroy {
   // Add this property to your component class
 
   constructor(
-    private httpService: HttpService,
+    private readonly httpService: HttpService,
     public service: SharedService,
-    private helperService: HelperService,
+    private readonly helperService: HelperService,
     public cdr: ChangeDetectorRef,
-    private messageService: MessageService,
-    private analytics: AnalyticsService,
-    private featureFlagsService: FeatureFlagsService,
-    private router: Router,
+    private readonly messageService: MessageService,
+    private readonly analytics: AnalyticsService,
+    private readonly featureFlagsService: FeatureFlagsService,
+    private readonly router: Router,
   ) {}
 
   async ngOnInit() {
