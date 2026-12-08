@@ -76,7 +76,7 @@ export class ConnectionListComponent implements OnInit {
       labels: [
         this.connectionTypeStr,
         this.connectionNameStr,
-        this.useVaultPasswordStr,
+        'Is Cloud Environment',
         'Base Url',
         'Username',
         this.useVaultPasswordStr,
