@@ -229,8 +229,6 @@ export class AnalysisContainerComponent implements OnInit {
       });
     });
 
-    // this.selectedProjects = Array.from(projectNames);
-
     // 1. Define the Base Column
     this.aiUsageBaseColumnHeader = 'Usage Type';
 

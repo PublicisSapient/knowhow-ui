@@ -103,8 +103,6 @@ export class PebCalculatorComponent implements OnInit, OnDestroy {
     this.queryParamsSubscription = this.route.queryParams
       // .pipe(first())
       .subscribe((params) => {
-        // let stateFiltersParam = params['stateFilters'];
-        // const kpiFiltersParam = params['kpiFilters'];
         const tabParam = params['selectedTab'];
         if (!tabParam) {
           if (!this.sharedService.getSelectedTab()) {
@@ -278,7 +276,6 @@ export class PebCalculatorComponent implements OnInit, OnDestroy {
       .getPebProductivityDetailsData(level, this.selectedType.toUpperCase())
       .subscribe({
         next: (response) => {
-          // const response = require('src/assets/data/peb-productivity-details.json');
           if (response['success']) {
             this.performanceChartData =
               this.formatCategoryScoresForCumulativeChart(

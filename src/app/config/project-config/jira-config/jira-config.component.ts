@@ -3650,7 +3650,6 @@ export class JiraConfigComponent implements OnInit {
       return;
     }
     this.branchAndRepoDropdown = [];
-    //  this.branchListItems = [];
     this.repositryValuesArray = [];
     this.toolForm?.get('Repository')?.reset();
     this.toolForm?.get('branch')?.reset();
