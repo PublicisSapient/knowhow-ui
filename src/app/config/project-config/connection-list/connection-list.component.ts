@@ -63,6 +63,10 @@ interface JiraConnectionField {
 export class ConnectionListComponent implements OnInit {
   basicConnectionForm: UntypedFormGroup;
   rallyEnabled = false;
+  connectionTypeStr = 'Connection Type';
+  connectionNameStr = 'Connection Name';
+  useVaultPasswordStr = 'Use vault password';
+  shareConnectionStr = 'Share connection with everyone';
   addEditConnectionFieldsNlabels = [
     {
       connectionType: 'Jira',
@@ -70,18 +74,18 @@ export class ConnectionListComponent implements OnInit {
       categoryValue: 'projectManagement',
       categoryLabel: 'Project Management',
       labels: [
-        'Connection Type',
-        'Connection Name',
-        'Is Cloud Environment',
+        this.connectionTypeStr,
+        this.connectionNameStr,
+        this.useVaultPasswordStr,
         'Base Url',
         'Username',
-        'Use vault password',
+        this.useVaultPasswordStr,
         'Password',
         'Api End Point',
         'IsOAuth',
         'Private Key',
         'Consumer Key',
-        'Share connection with everyone',
+        this.shareConnectionStr,
         'Use bearer token',
         'PAT OAuthToken',
         'Is jaasKrbAuth',
@@ -120,13 +124,13 @@ export class ConnectionListComponent implements OnInit {
       categoryValue: 'projectManagement',
       categoryLabel: 'Project Management',
       labels: [
-        'Connection Type',
-        'Connection Name',
+        this.connectionTypeStr,
+        this.connectionNameStr,
         'Base Url',
         'Username',
-        'Use vault password',
+        this.useVaultPasswordStr,
         'PAT',
-        'Share connection with everyone',
+        this.shareConnectionStr,
       ],
       inputFields: [
         'type',
@@ -144,14 +148,14 @@ export class ConnectionListComponent implements OnInit {
       categoryValue: 'sourceCodeManagement',
       categoryLabel: 'Source Code Management',
       labels: [
-        'Connection Type',
-        'Connection Name',
+        this.connectionTypeStr,
+        this.connectionNameStr,
         'Base Url',
         'Repo Ownername',
-        'Use vault password',
+        this.useVaultPasswordStr,
         'Access Token',
         'User Email',
-        'Share connection with everyone',
+        this.shareConnectionStr,
       ],
       inputFields: [
         'type',
@@ -170,14 +174,14 @@ export class ConnectionListComponent implements OnInit {
       categoryValue: 'sourceCodeManagement',
       categoryLabel: 'Source Code Management',
       labels: [
-        'Connection Type',
-        'Connection Name',
+        this.connectionTypeStr,
+        this.connectionNameStr,
         'Base Url',
         'Username',
-        'Use vault password',
+        this.useVaultPasswordStr,
         'Access Token',
         'User Email',
-        'Share connection with everyone',
+        this.shareConnectionStr,
       ],
       inputFields: [
         'type',
@@ -196,16 +200,16 @@ export class ConnectionListComponent implements OnInit {
       categoryValue: 'sourceCodeManagement',
       categoryLabel: 'Source Code Management',
       labels: [
-        'Connection Type',
-        'Connection Name',
+        this.connectionTypeStr,
+        this.connectionNameStr,
         'Is Cloud Environment',
         'Base Url',
         'Profile Username',
-        'Use vault password',
+        this.useVaultPasswordStr,
         'App Password',
         'API End Point',
         'User Email',
-        'Share connection with everyone',
+        this.shareConnectionStr,
       ],
       inputFields: [
         'type',
@@ -226,16 +230,16 @@ export class ConnectionListComponent implements OnInit {
       categoryValue: 'security',
       categoryLabel: 'Security',
       labels: [
-        'Connection Type',
-        'Connection Name',
+        this.connectionTypeStr,
+        this.connectionNameStr,
         'Is Cloud Environment',
         'Base Url',
         'Username',
-        'Use vault password',
+        this.useVaultPasswordStr,
         ['Use Password', 'Use Token'],
         'Password',
         'Access Token',
-        'Share connection with everyone',
+        this.shareConnectionStr,
       ],
       inputFields: [
         'type',
@@ -256,13 +260,13 @@ export class ConnectionListComponent implements OnInit {
       categoryValue: 'build',
       categoryLabel: 'Build',
       labels: [
-        'Connection Type',
-        'Connection Name',
+        this.connectionTypeStr,
+        this.connectionNameStr,
         'Base Url',
         'Username',
-        'Use vault password',
+        this.useVaultPasswordStr,
         'Api Key',
-        'Share connection with everyone',
+        this.shareConnectionStr,
       ],
       inputFields: [
         'type',
@@ -281,13 +285,13 @@ export class ConnectionListComponent implements OnInit {
       categoryValue: 'build',
       categoryLabel: 'Build',
       labels: [
-        'Connection Type',
-        'Connection Name',
+        this.connectionTypeStr,
+        this.connectionNameStr,
         'Base Url',
         'Username',
-        'Use vault password',
+        this.useVaultPasswordStr,
         'Password',
-        'Share connection with everyone',
+        this.shareConnectionStr,
       ],
       inputFields: [
         'type',
@@ -305,13 +309,13 @@ export class ConnectionListComponent implements OnInit {
       categoryValue: 'build',
       categoryLabel: 'Build',
       labels: [
-        'Connection Type',
-        'Connection Name',
+        this.connectionTypeStr,
+        this.connectionNameStr,
         'Base Url',
         'Username',
-        'Use vault password',
+        this.useVaultPasswordStr,
         'Password',
-        'Share connection with everyone',
+        this.shareConnectionStr,
       ],
       inputFields: [
         'type',
@@ -329,12 +333,12 @@ export class ConnectionListComponent implements OnInit {
       categoryValue: 'build',
       categoryLabel: 'Build',
       labels: [
-        'Connection Type',
-        'Connection Name',
+        this.connectionTypeStr,
+        this.connectionNameStr,
         'Base Url',
-        'Use vault password',
+        this.useVaultPasswordStr,
         'PAT',
-        'Share connection with everyone',
+        this.shareConnectionStr,
       ],
       inputFields: [
         'type',
@@ -351,14 +355,14 @@ export class ConnectionListComponent implements OnInit {
       categoryValue: 'sourceCodeManagement',
       categoryLabel: 'Source Code Management',
       labels: [
-        'Connection Type',
-        'Connection Name',
+        this.connectionTypeStr,
+        this.connectionNameStr,
         'Base Url',
         'Username',
-        'Use vault password',
+        this.useVaultPasswordStr,
         'PAT',
         'User Email',
-        'Share connection with everyone',
+        this.shareConnectionStr,
       ],
       inputFields: [
         'type',
@@ -377,18 +381,18 @@ export class ConnectionListComponent implements OnInit {
       categoryValue: 'testManagement',
       categoryLabel: 'Test Management',
       labels: [
-        'Connection Type',
-        'Connection Name',
+        this.connectionTypeStr,
+        this.connectionNameStr,
         'Is Cloud Environment',
         'Use Bearer Token',
         'PatOAuthToken',
         'Base Url',
         'Username',
-        'Use vault password',
+        this.useVaultPasswordStr,
         'Password',
         'Api End Point',
         'Access Token',
-        'Share connection with everyone',
+        this.shareConnectionStr,
       ],
       inputFields: [
         'type',
@@ -411,12 +415,12 @@ export class ConnectionListComponent implements OnInit {
       categoryValue: 'build',
       categoryLabel: 'Build',
       labels: [
-        'Connection Type',
-        'Connection Name',
+        this.connectionTypeStr,
+        this.connectionNameStr,
         'Base Url',
         'Username',
         'Access Token',
-        'Share connection with everyone',
+        this.shareConnectionStr,
       ],
       inputFields: [
         'type',
@@ -545,7 +549,7 @@ export class ConnectionListComponent implements OnInit {
       connectionTableCols: [
         {
           field: 'connectionName',
-          header: 'Connection Name',
+          header: this.connectionNameStr,
           class: 'long-text',
         },
         { field: 'username', header: 'User Name', class: 'normal' },
@@ -562,7 +566,7 @@ export class ConnectionListComponent implements OnInit {
       connectionTableCols: [
         {
           field: 'connectionName',
-          header: 'Connection Name',
+          header: this.connectionNameStr,
           class: 'long-text',
         },
         { field: 'username', header: 'User Name', class: 'normal' },
@@ -577,7 +581,7 @@ export class ConnectionListComponent implements OnInit {
       connectionTableCols: [
         {
           field: 'connectionName',
-          header: 'Connection Name',
+          header: this.connectionNameStr,
           class: 'long-text',
         },
         { field: 'baseUrl', header: 'Base URL', class: 'long-text' },
@@ -590,7 +594,7 @@ export class ConnectionListComponent implements OnInit {
       connectionTableCols: [
         {
           field: 'connectionName',
-          header: 'Connection Name',
+          header: this.connectionNameStr,
           class: 'long-text',
         },
         { field: 'baseUrl', header: 'Base URL', class: 'long-text' },
@@ -604,7 +608,7 @@ export class ConnectionListComponent implements OnInit {
       connectionTableCols: [
         {
           field: 'connectionName',
-          header: 'Connection Name',
+          header: this.connectionNameStr,
           class: 'long-text',
         },
         { field: 'baseUrl', header: 'Base URL', class: 'long-text' },
@@ -619,7 +623,7 @@ export class ConnectionListComponent implements OnInit {
       connectionTableCols: [
         {
           field: 'connectionName',
-          header: 'Connection Name',
+          header: this.connectionNameStr,
           class: 'long-text',
         },
         { field: 'baseUrl', header: 'Base URL', class: 'long-text' },
@@ -633,7 +637,7 @@ export class ConnectionListComponent implements OnInit {
       connectionTableCols: [
         {
           field: 'connectionName',
-          header: 'Connection Name',
+          header: this.connectionNameStr,
           class: 'long-text',
         },
         { field: 'baseUrl', header: 'Base URL', class: 'long-text' },
@@ -647,7 +651,7 @@ export class ConnectionListComponent implements OnInit {
       connectionTableCols: [
         {
           field: 'connectionName',
-          header: 'Connection Name',
+          header: this.connectionNameStr,
           class: 'long-text',
         },
         { field: 'baseUrl', header: 'Base URL', class: 'long-text' },
@@ -660,7 +664,7 @@ export class ConnectionListComponent implements OnInit {
       connectionTableCols: [
         {
           field: 'connectionName',
-          header: 'Connection Name',
+          header: this.connectionNameStr,
           class: 'long-text',
         },
         { field: 'baseUrl', header: 'Base URL', class: 'long-text' },
@@ -673,7 +677,7 @@ export class ConnectionListComponent implements OnInit {
       connectionTableCols: [
         {
           field: 'connectionName',
-          header: 'Connection Name',
+          header: this.connectionNameStr,
           class: 'long-text',
         },
         { field: 'username', header: 'User Name', class: 'normal' },
@@ -687,7 +691,7 @@ export class ConnectionListComponent implements OnInit {
       connectionTableCols: [
         {
           field: 'connectionName',
-          header: 'Connection Name',
+          header: this.connectionNameStr,
           class: 'long-text',
         },
         { field: 'username', header: 'User Name', class: 'normal' },
@@ -701,7 +705,7 @@ export class ConnectionListComponent implements OnInit {
       connectionTableCols: [
         {
           field: 'connectionName',
-          header: 'Connection Name',
+          header: this.connectionNameStr,
           class: 'long-text',
         },
         { field: 'cloudEnv', header: 'Cloud Env.?', class: 'small-text' },
@@ -717,7 +721,7 @@ export class ConnectionListComponent implements OnInit {
       connectionTableCols: [
         {
           field: 'connectionName',
-          header: 'Connection Name',
+          header: this.connectionNameStr,
           class: 'long-text',
         },
         { field: 'baseUrl', header: 'Base URL', class: 'long-text' },
@@ -1245,13 +1249,6 @@ export class ConnectionListComponent implements OnInit {
         this.basicConnectionForm.controls['baseUrl']['value'];
     }
 
-    // if (
-    //   this.connection['type']?.toLowerCase() === 'sonar' &&
-    //   this.connection['cloudEnv'] === true
-    // ) {
-    //   reqData['accessTokenEnabled'] = true;
-    // }
-
     if (this.isNewlyConfigAdded) {
       this.addConnectionReq(reqData);
     } else {
@@ -1510,16 +1507,6 @@ export class ConnectionListComponent implements OnInit {
       );
     }
 
-    // if (field === 'cloudEnv' && type.toLowerCase() === 'sonar') {
-    //   if (event.checked) {
-    //     this.basicConnectionForm.controls['accessTokenEnabled']?.setValue(true);
-    //   } else {
-    //     this.basicConnectionForm.controls['accessTokenEnabled']?.setValue(
-    //       false,
-    //     );
-    //   }
-    // }
-
     this.checkBitbucketValue(event.checked, field, type);
     if (type?.toLowerCase() === 'zephyr') {
       this.checkZephyr();
@@ -1536,6 +1523,8 @@ export class ConnectionListComponent implements OnInit {
   }
 
   testConnection() {
+    const validConnectionStr = 'Valid Connection';
+    const invalidConnectionStr = 'Connection Invalid';
     this.testingConnection = true;
     const reqData = {};
     if (this.connection?.type?.toLowerCase() === 'jira') {
@@ -1577,13 +1566,6 @@ export class ConnectionListComponent implements OnInit {
       reqData['apiKey'] = '';
     }
 
-    // if (
-    //   this.connection['type'].toLowerCase() === 'sonar' &&
-    //   this.connection['cloudEnv'] === true
-    // ) {
-    //   reqData['accessTokenEnabled'] = true;
-    // }
-
     this.testConnectionMsg = '';
     this.testConnectionValid = true;
     switch (this.connection.type) {
@@ -1606,16 +1588,16 @@ export class ConnectionListComponent implements OnInit {
           .subscribe(
             (next) => {
               if (next.success && next.data === 200) {
-                this.testConnectionMsg = 'Valid Connection';
+                this.testConnectionMsg = validConnectionStr;
                 this.testConnectionValid = true;
               } else {
-                this.testConnectionMsg = 'Connection Invalid';
+                this.testConnectionMsg = invalidConnectionStr;
                 this.testConnectionValid = false;
               }
               this.testingConnection = false;
             },
             (error) => {
-              this.testConnectionMsg = 'Connection Invalid';
+              this.testConnectionMsg = invalidConnectionStr;
               this.testConnectionValid = false;
               this.testingConnection = false;
             },
@@ -1633,16 +1615,16 @@ export class ConnectionListComponent implements OnInit {
           .subscribe(
             (next) => {
               if (next.success && next.data === 200) {
-                this.testConnectionMsg = 'Valid Connection';
+                this.testConnectionMsg = validConnectionStr;
                 this.testConnectionValid = true;
               } else {
-                this.testConnectionMsg = 'Connection Invalid';
+                this.testConnectionMsg = invalidConnectionStr;
                 this.testConnectionValid = false;
               }
               this.testingConnection = false;
             },
             (error) => {
-              this.testConnectionMsg = 'Connection Invalid';
+              this.testConnectionMsg = invalidConnectionStr;
               this.testConnectionValid = false;
               this.testingConnection = false;
             },
@@ -1658,16 +1640,16 @@ export class ConnectionListComponent implements OnInit {
           .subscribe(
             (next) => {
               if (next.success && next.data === 200) {
-                this.testConnectionMsg = 'Valid Connection';
+                this.testConnectionMsg = validConnectionStr;
                 this.testConnectionValid = true;
               } else {
-                this.testConnectionMsg = 'Connection Invalid';
+                this.testConnectionMsg = invalidConnectionStr;
                 this.testConnectionValid = false;
               }
               this.testingConnection = false;
             },
             (error) => {
-              this.testConnectionMsg = 'Connection Invalid';
+              this.testConnectionMsg = invalidConnectionStr;
               this.testConnectionValid = false;
               this.testingConnection = false;
             },
@@ -1686,16 +1668,16 @@ export class ConnectionListComponent implements OnInit {
           .subscribe(
             (next) => {
               if (next.success && next.data === 200) {
-                this.testConnectionMsg = 'Valid Connection';
+                this.testConnectionMsg = validConnectionStr;
                 this.testConnectionValid = true;
               } else {
-                this.testConnectionMsg = 'Connection Invalid';
+                this.testConnectionMsg = invalidConnectionStr;
                 this.testConnectionValid = false;
               }
               this.testingConnection = false;
             },
             (error) => {
-              this.testConnectionMsg = 'Connection Invalid';
+              this.testConnectionMsg = invalidConnectionStr;
               this.testConnectionValid = false;
               this.testingConnection = false;
             },
@@ -1715,16 +1697,16 @@ export class ConnectionListComponent implements OnInit {
           .subscribe(
             (next) => {
               if (next.success && next.data === 200) {
-                this.testConnectionMsg = 'Valid Connection';
+                this.testConnectionMsg = validConnectionStr;
                 this.testConnectionValid = true;
               } else {
-                this.testConnectionMsg = 'Connection Invalid';
+                this.testConnectionMsg = invalidConnectionStr;
                 this.testConnectionValid = false;
               }
               this.testingConnection = false;
             },
             (error) => {
-              this.testConnectionMsg = 'Connection Invalid';
+              this.testConnectionMsg = invalidConnectionStr;
               this.testConnectionValid = false;
               this.testingConnection = false;
             },
@@ -1741,16 +1723,16 @@ export class ConnectionListComponent implements OnInit {
           .subscribe(
             (next) => {
               if (next.success && next.data === 200) {
-                this.testConnectionMsg = 'Valid Connection';
+                this.testConnectionMsg = validConnectionStr;
                 this.testConnectionValid = true;
               } else {
-                this.testConnectionMsg = 'Connection Invalid';
+                this.testConnectionMsg = invalidConnectionStr;
                 this.testConnectionValid = false;
               }
               this.testingConnection = false;
             },
             (error) => {
-              this.testConnectionMsg = 'Connection Invalid';
+              this.testConnectionMsg = invalidConnectionStr;
               this.testConnectionValid = false;
               this.testingConnection = false;
             },
@@ -1765,12 +1747,12 @@ export class ConnectionListComponent implements OnInit {
           )
           .subscribe(
             (next) => {
-              this.testConnectionMsg = 'Valid Connection';
+              this.testConnectionMsg = validConnectionStr;
               this.testConnectionValid = true;
               this.testingConnection = false;
             },
             (error) => {
-              this.testConnectionMsg = 'Connection Invalid';
+              this.testConnectionMsg = invalidConnectionStr;
               this.testConnectionValid = false;
               this.testingConnection = false;
             },
@@ -1788,16 +1770,16 @@ export class ConnectionListComponent implements OnInit {
           .subscribe(
             (next) => {
               if (next.success && next.data === 200) {
-                this.testConnectionMsg = 'Valid Connection';
+                this.testConnectionMsg = validConnectionStr;
                 this.testConnectionValid = true;
               } else {
-                this.testConnectionMsg = 'Connection Invalid';
+                this.testConnectionMsg = invalidConnectionStr;
                 this.testConnectionValid = false;
               }
               this.testingConnection = false;
             },
             (error) => {
-              this.testConnectionMsg = 'Connection Invalid';
+              this.testConnectionMsg = invalidConnectionStr;
               this.testConnectionValid = false;
               this.testingConnection = false;
             },
@@ -1814,16 +1796,16 @@ export class ConnectionListComponent implements OnInit {
           .subscribe(
             (next) => {
               if (next.success && next.data === 200) {
-                this.testConnectionMsg = 'Valid Connection';
+                this.testConnectionMsg = validConnectionStr;
                 this.testConnectionValid = true;
               } else {
-                this.testConnectionMsg = 'Connection Invalid';
+                this.testConnectionMsg = invalidConnectionStr;
                 this.testConnectionValid = false;
               }
               this.testingConnection = false;
             },
             (error) => {
-              this.testConnectionMsg = 'Connection Invalid';
+              this.testConnectionMsg = invalidConnectionStr;
               this.testConnectionValid = false;
               this.testingConnection = false;
             },
@@ -1840,16 +1822,16 @@ export class ConnectionListComponent implements OnInit {
           .subscribe(
             (next) => {
               if (next.success && next.data === 200) {
-                this.testConnectionMsg = 'Valid Connection';
+                this.testConnectionMsg = validConnectionStr;
                 this.testConnectionValid = true;
               } else {
-                this.testConnectionMsg = 'Connection Invalid';
+                this.testConnectionMsg = invalidConnectionStr;
                 this.testConnectionValid = false;
               }
               this.testingConnection = false;
             },
             (error) => {
-              this.testConnectionMsg = 'Connection Invalid';
+              this.testConnectionMsg = invalidConnectionStr;
               this.testConnectionValid = false;
               this.testingConnection = false;
             },
@@ -1866,16 +1848,16 @@ export class ConnectionListComponent implements OnInit {
           .subscribe(
             (next) => {
               if (next.success && next.data === 200) {
-                this.testConnectionMsg = 'Valid Connection';
+                this.testConnectionMsg = validConnectionStr;
                 this.testConnectionValid = true;
               } else {
-                this.testConnectionMsg = 'Connection Invalid';
+                this.testConnectionMsg = invalidConnectionStr;
                 this.testConnectionValid = false;
               }
               this.testingConnection = false;
             },
             (error) => {
-              this.testConnectionMsg = 'Connection Invalid';
+              this.testConnectionMsg = invalidConnectionStr;
               this.testConnectionValid = false;
               this.testingConnection = false;
             },
@@ -1892,16 +1874,16 @@ export class ConnectionListComponent implements OnInit {
           .subscribe(
             (next) => {
               if (next.success && next.data === 200) {
-                this.testConnectionMsg = 'Valid Connection';
+                this.testConnectionMsg = validConnectionStr;
                 this.testConnectionValid = true;
               } else {
-                this.testConnectionMsg = 'Connection Invalid';
+                this.testConnectionMsg = invalidConnectionStr;
                 this.testConnectionValid = false;
               }
               this.testingConnection = false;
             },
             (error) => {
-              this.testConnectionMsg = 'Connection Invalid';
+              this.testConnectionMsg = invalidConnectionStr;
               this.testConnectionValid = false;
               this.testingConnection = false;
             },
@@ -1924,16 +1906,16 @@ export class ConnectionListComponent implements OnInit {
           .subscribe(
             (next) => {
               if (next.success && next.data === 200) {
-                this.testConnectionMsg = 'Valid Connection';
+                this.testConnectionMsg = validConnectionStr;
                 this.testConnectionValid = true;
               } else {
-                this.testConnectionMsg = 'Connection Invalid';
+                this.testConnectionMsg = invalidConnectionStr;
                 this.testConnectionValid = false;
               }
               this.testingConnection = false;
             },
             (error) => {
-              this.testConnectionMsg = 'Connection Invalid';
+              this.testConnectionMsg = invalidConnectionStr;
               this.testConnectionValid = false;
               this.testingConnection = false;
             },
@@ -1945,16 +1927,16 @@ export class ConnectionListComponent implements OnInit {
           .subscribe(
             (next) => {
               if (next.success && next.data === 200) {
-                this.testConnectionMsg = 'Valid Connection';
+                this.testConnectionMsg = validConnectionStr;
                 this.testConnectionValid = true;
               } else {
-                this.testConnectionMsg = 'Connection Invalid';
+                this.testConnectionMsg = invalidConnectionStr;
                 this.testConnectionValid = false;
               }
               this.testingConnection = false;
             },
             (error) => {
-              this.testConnectionMsg = 'Connection Invalid';
+              this.testConnectionMsg = invalidConnectionStr;
               this.testConnectionValid = false;
               this.testingConnection = false;
             },
@@ -1970,16 +1952,16 @@ export class ConnectionListComponent implements OnInit {
           .subscribe(
             (next) => {
               if (next.success && next.data === 200) {
-                this.testConnectionMsg = 'Valid Connection';
+                this.testConnectionMsg = validConnectionStr;
                 this.testConnectionValid = true;
               } else {
-                this.testConnectionMsg = 'Connection Invalid';
+                this.testConnectionMsg = invalidConnectionStr;
                 this.testConnectionValid = false;
               }
               this.testingConnection = false;
             },
             (error) => {
-              this.testConnectionMsg = 'Connection Invalid';
+              this.testConnectionMsg = invalidConnectionStr;
               this.testConnectionValid = false;
               this.testingConnection = false;
             },
@@ -2014,29 +1996,29 @@ export class ConnectionListComponent implements OnInit {
       }
       if (this.basicConnectionForm.controls['cloudEnv'].value) {
         bitbucketObj.labels = [
-          'Connection Type',
-          'Connection Name',
+          this.connectionTypeStr,
+          this.connectionNameStr,
           'Is Cloud Environment',
           'Base Url',
           'Username (Profile Username)',
-          'Use vault password',
+          this.useVaultPasswordStr,
           'Password (App Password)',
           'API End Point',
           'User Email',
-          'Share connection with everyone',
+          this.shareConnectionStr,
         ];
       } else {
         bitbucketObj.labels = [
-          'Connection Type',
-          'Connection Name',
+          this.connectionTypeStr,
+          this.connectionNameStr,
           'Is Cloud Environment',
           'Base Url',
           'Username',
-          'Use vault password',
+          this.useVaultPasswordStr,
           'Password',
           'API End Point',
           'User Email',
-          'Share connection with everyone',
+          this.shareConnectionStr,
         ];
       }
       const index = tempArr.findIndex(
@@ -2154,7 +2136,6 @@ export class ConnectionListComponent implements OnInit {
       }
 
       if (isCloud || isVault) {
-        // this.basicConnectionForm.controls['accessTokenEnabled'].disable();
         if (this.connection['accessTokenEnabled'] === true) {
           this.basicConnectionForm.controls['accessToken']?.enable();
         } else {
@@ -2228,11 +2209,11 @@ export class ConnectionListComponent implements OnInit {
         categoryValue: 'projectManagement',
         categoryLabel: 'Project Management',
         labels: [
-          'Connection Type',
-          'Connection Name',
+          this.connectionTypeStr,
+          this.connectionNameStr,
           'Base Url',
           'Access Token',
-          'Share connection with everyone',
+          this.shareConnectionStr,
         ],
         inputFields: [
           'type',
@@ -2248,7 +2229,7 @@ export class ConnectionListComponent implements OnInit {
         connectionTableCols: [
           {
             field: 'connectionName',
-            header: 'Connection Name',
+            header: this.connectionNameStr,
             class: 'long-text',
           },
           { field: 'baseUrl', header: 'Base URL', class: 'long-text' },

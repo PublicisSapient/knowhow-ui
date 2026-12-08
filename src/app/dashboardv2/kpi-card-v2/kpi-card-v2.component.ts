@@ -467,8 +467,6 @@ export class KpiCardV2Component implements OnInit, OnChanges {
       }
     }
 
-    // if (changes['trendValueList'] && changes['trendValueList'].currentValue) {
-
     if (this.selectedTab !== 'iteration') {
       if (
         (!this.loader && !this.checkIfDataPresent(this.kpiDataStatusCode)) ||
@@ -1035,60 +1033,35 @@ export class KpiCardV2Component implements OnInit, OnChanges {
       )['color'];
       if (selectedProjectTrend?.value) {
         const hoverObjectListTemp = [];
-
-        // if (selectedProjectTrend.value[0]?.dataValue?.length > 0) {
-        //   this.columnList = [{ field: 'duration', header: 'Duration' }];
-        //   selectedProjectTrend.value[0].dataValue.forEach(d => {
-        //     this.columnList.push({ field: d.name + ' value', header: d.name + ' KPI Value', unit: 'unit' });
-        //     this.columnList.push({ field: d.name + ' params', header: d.name + ' Calculation Details', unit: 'unit' });
-        //   });
-
-        //   selectedProjectTrend.value.forEach(element => {
-        //     let tempObj = {};
-        //     tempObj['duration'] = element['sSprintName'] || element['date'];
-
-        //     element.dataValue.forEach((d, i) => {
-        //       tempObj[d.name + ' value'] = (Math.round(d['value'] * 100) / 100);
-        //       tempObj['unit'] = ' ' + this.kpiData.kpiDetail?.kpiUnit
-        //       if (d['hoverValue'] && Object.keys(d['hoverValue'])?.length > 0) {
-        //         tempObj[d.name + ' params'] = Object.entries(d['hoverValue']).map(([key, value]) => `${key} : ${value}`).join(', ');
-        //       }
-        //     });
-
-        //     hoverObjectListTemp.push(tempObj);
-        //   });
-        // } else
-        {
-          selectedProjectTrend.value.forEach((element) => {
-            const tempObj = {};
-            tempObj['duration'] = element['sSprintName'] || element['date'];
-            tempObj['value'] =
-              element['lineValue'] !== undefined
-                ? element['lineValue']
-                : Math.round(element['value'] * 100) / 100;
-            tempObj['unit'] = ' ' + this.kpiData.kpiDetail?.kpiUnit;
-            if (
-              element['hoverValue'] &&
-              Object.keys(element['hoverValue'])?.length > 0
-            ) {
-              tempObj['params'] = Object.entries(element['hoverValue'])
-                .map(([key, value]) => {
-                  if (value && typeof value === 'object' && 'count' in value) {
-                    const kpiValue = value as {
-                      count: number;
-                      avgExecutionTimeSec?: number;
-                    };
-                    return `${key} : ${kpiValue.count} (${
-                      kpiValue.avgExecutionTimeSec ?? 0
-                    } ms)`;
-                  }
-                  return `${key} : ${value}`;
-                })
-                .join(', ');
-            }
-            hoverObjectListTemp.push(tempObj);
-          });
-        }
+        selectedProjectTrend.value.forEach((element) => {
+          const tempObj = {};
+          tempObj['duration'] = element['sSprintName'] || element['date'];
+          tempObj['value'] =
+            element['lineValue'] !== undefined
+              ? element['lineValue']
+              : Math.round(element['value'] * 100) / 100;
+          tempObj['unit'] = ' ' + this.kpiData.kpiDetail?.kpiUnit;
+          if (
+            element['hoverValue'] &&
+            Object.keys(element['hoverValue'])?.length > 0
+          ) {
+            tempObj['params'] = Object.entries(element['hoverValue'])
+              .map(([key, value]) => {
+                if (value && typeof value === 'object' && 'count' in value) {
+                  const kpiValue = value as {
+                    count: number;
+                    avgExecutionTimeSec?: number;
+                  };
+                  return `${key} : ${kpiValue.count} (${
+                    kpiValue.avgExecutionTimeSec ?? 0
+                  } ms)`;
+                }
+                return `${key} : ${value}`;
+              })
+              .join(', ');
+          }
+          hoverObjectListTemp.push(tempObj);
+        });
         this.sprintDetailsList.push({
           ['project']: selectedProjectTrend['data'],
           ['hoverList']: hoverObjectListTemp,
@@ -1641,11 +1614,7 @@ export class KpiCardV2Component implements OnInit, OnChanges {
     const data = { ...this.reportObj };
     data.chartData = JSON.stringify(data.chartData);
 
-    // if (!existingKPIs.find((x) => x.id === data.id)) {
     existingKPIs.push(data);
-    // } else {
-    //   existingKPIs = this.replaceObjectById(existingKPIs, data);
-    // }
 
     const submitData = {
       name: this.reportName,

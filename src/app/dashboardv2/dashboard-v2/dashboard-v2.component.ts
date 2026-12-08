@@ -81,7 +81,6 @@ export class DashboardV2Component implements AfterContentInit, OnInit {
     this.service.onTabSwitch.subscribe((data) => {
       if (data?.selectedBoard) {
         this.selectedTab = data.selectedBoard;
-        // console.log(this.selectedTab);
       }
     });
 

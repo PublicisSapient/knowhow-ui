@@ -442,8 +442,6 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    // const selectedTab = window.location.hash.substring(1);
-    // this.selectedTab = selectedTab?.split('/')[2] ? selectedTab?.split('/')[2] : 'my-knowhow';
     this.featureFlagService.isFeatureEnabled('ASK_ME').then((res) => {
       this.isAskMeEnabled = res;
     });
@@ -699,7 +697,6 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
                     : this.service.getKpiSubFilterObj();
                 this.service.setKpiSubFilterObj(kpiFilterValFromUrl);
               }
-              // this.service.setBackupOfFilterSelectionState(JSON.parse(stateFiltersParam));
               this.urlRedirection(stateFiltersParam);
               this.refreshCounter++;
             } catch (error) {
@@ -1013,13 +1010,7 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
           element?.kpiDetail?.kpiSubCategory,
       ),
     );
-    // if (this.selectedTab === 'release') {
-    //   const tempArray = [...this.service.getDashConfigData()['scrum'], ...this.service.getDashConfigData()['others']];
-    //   const tabTempSet = tempArray.filter(element => tabsArray.has(element.boardName));
-    //   this.tabsArr = new Set(tabTempSet.map(element => element.boardName));
-    // } else {
     this.tabsArr = new Set([...tabsArray].filter(Boolean));
-    // }
     const it = this.tabsArr.values();
     //get first entry:
     const first = it.next();
@@ -2972,7 +2963,6 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
       );
     }
 
-    // this.createTrendData(kpiId);
     if (kpiId !== 'kpi151' && kpiId !== 'kpi152' && kpiId !== 'kpi155') {
       this.createTrendsData(kpiId);
     }
@@ -4083,11 +4073,7 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
           (!Array.isArray(this.kpiSelectedFilterObj[kpiId]['filter1']) ||
             !Array.isArray(this.kpiSelectedFilterObj[kpiId]['filter2'])))
       ) {
-        // if (kpiId === 'kpi171') {
-        //   // this.getkpi171Data(kpiId, trendValueList);
-        // } else {
         this.getChartDataForCardWithCombinationFilter(kpiId, trendValueList);
-        // }
       } else {
         /** when there are no kpi level filters */
         this.kpiChartData[kpiId] = [];
@@ -4110,7 +4096,6 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
     } else {
       this.kpiChartData[kpiId] = [];
     }
-    // this.kpi171RoundOff();
   }
 
   getChartDataForCardWithCombinationFilter(kpiId, trendValueList) {
@@ -4221,25 +4206,7 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
     } else {
       this.kpiChartData[kpiId] = [...preAggregatedValues];
     }
-    // this.kpi171RoundOff();
   }
-
-  // kpi171RoundOff() {
-  //   if (
-  //     this.kpiChartData.hasOwnProperty('kpi171') &&
-  //     this.kpiChartData['kpi171'].length
-  //   ) {
-  //     const roundOffData = [...this.kpiChartData['kpi171']];
-  //     if (roundOffData && roundOffData?.length) {
-  //       roundOffData[0]['data'] = roundOffData[0]?.data?.map((item) => ({
-  //         ...item,
-  //         value: Math.round(item.value), // Round off `value`
-  //         value1: Math.round(item.value1), // Round off `value1`
-  //       }));
-  //       this.kpiChartData['kpi171'] = roundOffData;
-  //     }
-  //   }
-  // }
 
   kpi171Check(kpiId, preAggregatedValues) {
     if (kpiId === 'kpi171') {
@@ -4396,67 +4363,9 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
     ) {
       if (this.service.getSelectedTrends()?.length === 1) {
         /** 19th Nov, 2024: Decision was taken to bypass all the checks and show a warning in case of failed processor run */
-
-        // let data = this.kpiChartData[kpi.kpiId];
-        // let dataValue = 0;
-
-        // flow load and flow distributions KPIs
-        // if (kpi.kpiId === 'kpi148' || kpi.kpiId === 'kpi146') {
-        //   if (this.kpiChartData[kpi.kpiId]?.length) {
-        //     return true;
-        //   }
-        // }
-
-        // // Cycle Time
-        // if (kpi.kpiId === 'kpi171') {
-        //   if (this.kpiChartData[kpi.kpiId]?.length && this.kpiChartData[kpi.kpiId][0]?.data?.length > 0) {
-        //     return true;
-        //   } else {
-        //     return false;
-        //   }
-        // }
-
-        // // Refinement Rejection Rate and Production Defects Ageing
-        // if (kpi.kpiId === 'kpi139' || kpi.kpiId === 'kpi127') {
-        //   if (this.kpiChartData[kpi.kpiId]?.length && this.kpiChartData[kpi.kpiId][0].value?.length) {
-        //     if (Array.isArray(data[0].value) && data[0].value.length) {
-        //       data[0].value.forEach(element => {
-        //         dataValue += parseInt(element.data);
-        //       });
-        //     }
-        //   }
-        // }
-
-        // // Sonar Code Quality, Test Execution and Pass Percentage KPI , PI Predicatability
-        // else if (kpi.kpiId === 'kpi168' || kpi.kpiId === 'kpi70' || kpi.kpiId === 'kpi153') {
-        //   if (this.kpiChartData[kpi.kpiId]?.length && this.kpiChartData[kpi.kpiId][0].value?.length > 0) {
-        //     if (Array.isArray(data[0].value) && data[0].value) {
-        //       data[0].value.forEach(element => {
-        //         if (kpi.kpiId === 'kpi70') {
-        //           dataValue += element.value;
-        //         } else if (Array.isArray(element.dataValue) && element.dataValue.length) {
-        //           element.dataValue.forEach(subElem => {
-        //             dataValue += subElem.value;
-        //           });
-        //         }
-        //       });
-        //     }
-        //   }
-        // }
-
-        // else if (Array.isArray(data[0].value)) {
-        //   data[0].value.forEach(element => {
-        //     dataValue += element.value;
-        //   });
-        // }
-
-        // if (dataValue > 0) {
-        //   return true;
-        // } else {
         const processorLastRun = this.findTraceLogForTool(
           kpi.kpiDetail.combinedKpiSource || kpi.kpiDetail.kpiSource,
         );
-        // processorLastRunSuccess = false;
         if (
           processorLastRun == undefined ||
           processorLastRun == null ||
@@ -4473,11 +4382,9 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
         } else {
           return true;
         }
-        // }
       } else {
         return true;
       }
-      // return false;
     } else {
       return this.checkIfDataPresent(kpi);
     }
@@ -4610,17 +4517,6 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
       return false;
     }
   }
-
-  // checkIfPartialDataForKpi171(kpiData) {
-  //   kpiData = kpiData?.value;
-  //   let filters = kpiData?.length ? kpiData.map((x) => x.filter1) : null;
-  //   for (let i = 0; i < filters?.length; i++) {
-  //     let partialKpiData = kpiData.filter((x) => x.filter1 === filters[i])[0];
-  //     if (partialKpiData && partialKpiData.data?.length) {
-  //       return true;
-  //     }
-  //   }
-  // }
   generateColorObj(kpiId, arr) {
     // If the arr is empty, return an empty array
     if (!arr?.length) {
@@ -4661,8 +4557,6 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
               selectedId = selectedNode[0]?.nodeId;
             }
           }
-
-          // if (!this.chartColorList[kpiId].includes(this.colorObj[key]?.color)) {
           if (kpiId == 'kpi17' && this.colorObj[key]?.nodeId == selectedId) {
             this.chartColorList[kpiId].push(this.colorObj[key]?.color);
             finalArr.push(JSON.parse(JSON.stringify(arr[i])));
@@ -4672,7 +4566,6 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
           } else {
             continue;
           }
-          // } else continue;
         }
       }
     }

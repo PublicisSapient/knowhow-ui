@@ -88,14 +88,9 @@ export class NavNewComponent implements OnInit, OnDestroy {
 
     this.sharedService.onTabSwitch.subscribe((data) => {
       this.selectedTab = data.selectedBoard;
-      // console.log(
-      //   'Tab switch detected in NavNewComponent, selectedTab set to:',
-      //   this.selectedTab,
-      // );
       this.activeItem = this.items?.filter(
         (x) => x['slug'] == this.selectedTab?.toLowerCase(),
       )[0];
-      // this.router.navigate(['/dashboard/' + this.activeItem['slug']]);
     });
 
     this.sharedService.primaryFilterChangeSubject.subscribe((x) => {
@@ -214,26 +209,12 @@ export class NavNewComponent implements OnInit, OnDestroy {
   setBoards(response, shouldUpdateSharedService = true) {
     if (response.success === true) {
       const data = response.data.userBoardConfigDTO;
-      // console.log(
-      //   '🔍 INITIAL data from API:',
-      //   JSON.parse(JSON.stringify(data)),
-      // );
-      // console.log(
-      //   '🔍 Slingshot shown status:',
-      //   data[this.selectedType]
-      //     ?.find((b) => b.boardSlug === 'slingshot')
-      //     ?.kpis.map((k) => ({ id: k.kpiId, shown: k.shown })),
-      // );
       if (JSON.parse(localStorage.getItem('completeHierarchyData'))) {
         const levelDetails = JSON.parse(
           localStorage.getItem('completeHierarchyData'),
         )[this.selectedType];
 
         if (levelDetails) {
-          // console.log(
-          //   '🔍 BEFORE hierarchy mutations:',
-          //   JSON.parse(JSON.stringify(data)),
-          // );
           data[this.selectedType]?.forEach((board) => {
             if (board?.filters) {
               if (
@@ -287,16 +268,6 @@ export class NavNewComponent implements OnInit, OnDestroy {
               }
             }
           });
-          // console.log(
-          //   '🔍 AFTER hierarchy mutations:',
-          //   JSON.parse(JSON.stringify(data)),
-          // );
-          // console.log(
-          //   '🔍 Slingshot shown status:',
-          //   data[this.selectedType]
-          //     ?.find((b) => b.boardSlug === 'slingshot')
-          //     ?.kpis.map((k) => ({ id: k.kpiId, shown: k.shown })),
-          // );
 
           data['others']?.forEach((board) => {
             if (board?.filters) {
@@ -335,10 +306,6 @@ export class NavNewComponent implements OnInit, OnDestroy {
           });
         }
         data['configDetails'] = response.data.configDetails;
-        // console.log(
-        //   '🔍 BEFORE deepEqual check:',
-        //   JSON.parse(JSON.stringify(data)),
-        // );
 
         // Always update dashConfigData to ensure UI reflects latest data
         const dataChanged = !this.helperService.deepEqual(
@@ -349,7 +316,6 @@ export class NavNewComponent implements OnInit, OnDestroy {
 
         // Only update shared service if data changed AND requested (to prevent circular updates)
         if (dataChanged && shouldUpdateSharedService) {
-          // console.log('data sent to shared service:', data);
           this.sharedService.setDashConfigData(data);
         }
 
@@ -359,21 +325,16 @@ export class NavNewComponent implements OnInit, OnDestroy {
             this.dashConfigData[this.selectedType].forEach((board) => {
               if (board.boardSlug === 'iteration') {
                 board.kpis = board.kpis.filter((kpi) => kpi.kpiId !== 'kpi121');
-                // console.log('Filtered kpis for iteration board:', board.kpis);
               }
             });
           }
-          // console.log('shallow copy ', [
-          //   ...this.dashConfigData[this.selectedType],
-          //   ...this.dashConfigData['others'],
-          // ]);
+
           const previousSlugs = (this.items || []).map((item) => item['slug']);
           this.items = [
             ...this.dashConfigData[this.selectedType],
             ...this.dashConfigData['others'],
           ]
             .filter((board) => {
-              // console.log('Checking board:', board.boardSlug, 'kpis:', board.kpis);
               // Ensure board has KPIs and at least one is shown
               return (
                 board.kpis &&
@@ -451,7 +412,6 @@ export class NavNewComponent implements OnInit, OnDestroy {
     const selectedTab = obj?.value?.boardSlug || obj?.boardSlug;
 
     if (!selectedTab) {
-      // console.warn('❌ selectedTab (boardSlug) is missing in object:', obj);
       return;
     }
 
