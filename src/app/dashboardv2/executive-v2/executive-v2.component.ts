@@ -143,8 +143,9 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
   projectCount = 0;
   globalConfig: any;
   kpiTrendObject = {};
-  durationFilter = 'Past 6 Months';
-  durationFilterKpi202 = 'Past 6 Months';
+  defaultKpiFilterOption = 'Past 6 Months';
+  durationFilter = this.defaultKpiFilterOption;
+  durationFilterKpi202 = this.defaultKpiFilterOption;
   kpi202ViewOptions = ['By Workflow Group', 'By Issue'];
   kpi202SelectedView = 'By Workflow Group';
   kpi202Switching = false;
@@ -2599,10 +2600,10 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
             } else {
               if (kpiId === 'kpi171') {
                 this.kpiSelectedFilterObj[kpiId] = {
-                  filter1: ['Past 6 Months'],
+                  filter1: [this.defaultKpiFilterOption],
                   filter2: null,
                 };
-                this.durationFilter = 'Past 6 Months';
+                this.durationFilter = this.defaultKpiFilterOption;
                 this.kpiSelectedFilterObj['durationFilter'] =
                   this.durationFilter;
               } else {
@@ -4650,14 +4651,15 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
     ) {
       this.kpiDropdowns[kpiId] = Object.values(this.allKpiArray[idx]?.filters);
       this.kpiSelectedFilterObj[kpiId] = {
-        filter1: ['Past 6 Months'],
+        filter1: [this.defaultKpiFilterOption],
         filter2: null,
       };
       if (kpiId === 'kpi171') {
-        this.durationFilter = this.durationFilter || 'Past 6 Months';
+        this.durationFilter =
+          this.durationFilter || this.defaultKpiFilterOption;
       } else {
         this.durationFilterKpi202 =
-          this.durationFilterKpi202 || 'Past 6 Months';
+          this.durationFilterKpi202 || this.defaultKpiFilterOption;
       }
     }
 
@@ -6008,7 +6010,7 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
     this.durationFilter =
       this.service.getKpiSubFilterObj()?.['durationFilter'] ||
       this.kpiSelectedFilterObj?.['kpi171']?.filter1 ||
-      'Past 6 Months';
+      this.defaultKpiFilterOption;
     const durationFilter = Array.isArray(this.durationFilter)
       ? this.durationFilter[0]
       : this.durationFilter;
@@ -6557,7 +6559,7 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
     this.durationFilterKpi202 =
       this.service.getKpiSubFilterObj()?.['durationFilterKpi202'] ||
       this.kpiSelectedFilterObj?.['kpi202']?.filter1 ||
-      'Past 6 Months';
+      this.defaultKpiFilterOption;
     const durationFilter = Array.isArray(this.durationFilterKpi202)
       ? this.durationFilterKpi202[0]
       : this.durationFilterKpi202;

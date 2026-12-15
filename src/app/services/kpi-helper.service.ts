@@ -21,27 +21,30 @@ This files contain common methods that can be use in application
 **********************************************/
 
 import { Injectable } from '@angular/core';
+
+const WARNING_ICON = 'Warning.svg';
+
 @Injectable()
 export class KpiHelperService {
   iconObj = {
-    'Issue count': 'Warning.svg',
-    'Issue Count': 'Warning.svg',
-    'Issue at Risk': 'Warning.svg',
-    'Issue without estimates': 'Warning.svg',
-    'Issue with missing worklogs': 'Warning.svg',
-    'Unlinked Defects': 'Warning.svg',
+    'Issue count': WARNING_ICON,
+    'Issue Count': WARNING_ICON,
+    'Issue at Risk': WARNING_ICON,
+    'Issue without estimates': WARNING_ICON,
+    'Issue with missing worklogs': WARNING_ICON,
+    'Unlinked Defects': WARNING_ICON,
     'Story Linked Defects': 'Check.svg',
     DIR: 'Watch.svg',
     'Story Point': 'PieChart.svg',
     'Original Estimate': 'PieChart.svg',
     'Defect Density': 'visibility_on.svg',
     Percentage: 'Check.svg',
-    Risks: 'Warning.svg',
-    Dependencies: 'Warning.svg',
+    Risks: WARNING_ICON,
+    Dependencies: WARNING_ICON,
     '': 'Check.svg',
-    'First Time Pass Stories': 'Warning.svg',
-    'Total Stories': 'Warning.svg',
-    'Un-Refined Stories': 'Warning.svg',
+    'First Time Pass Stories': WARNING_ICON,
+    'Total Stories': WARNING_ICON,
+    'Un-Refined Stories': WARNING_ICON,
   };
 
   stackedBarChartData(inputData: any, color: any, key: string) {
