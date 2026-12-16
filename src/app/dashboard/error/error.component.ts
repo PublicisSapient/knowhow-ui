@@ -42,13 +42,14 @@ export class ErrorComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
+    const gotoHomepage = 'Go to homepage';
     // for getting error from Shared service
     this.service.passErrorToErrorPage.subscribe((error) => {
       console.log(error);
       switch (error.status) {
         case 0:
           this.errorMsg = 'Server not available';
-          this.redirectButtonText = 'Go to homepage';
+          this.redirectButtonText = gotoHomepage;
           this.redirectButtonRoute = '/';
           this.pollForAvailability(this.redirectButtonRoute);
           break;
@@ -60,40 +61,40 @@ export class ErrorComponent implements OnInit, OnDestroy {
           break;
         case 403:
           this.errorMsg = 'Unauthorised action';
-          this.redirectButtonText = 'Go to homepage';
+          this.redirectButtonText = gotoHomepage;
           this.redirectButtonRoute = '/';
           this.pollForAvailability(this.redirectButtonRoute);
           break;
         case 404:
           this.errorMsg = 'API Not Found';
-          this.redirectButtonText = 'Go to homepage';
+          this.redirectButtonText = gotoHomepage;
           this.redirectButtonRoute = '/';
           this.pollForAvailability(this.redirectButtonRoute);
           break;
         case 500:
           this.errorMsg = 'Internal Server error';
-          this.redirectButtonText = 'Go to homepage';
+          this.redirectButtonText = gotoHomepage;
           this.redirectButtonRoute = '/';
           this.service.setSelectedTab('iteration');
           this.pollForAvailability(this.redirectButtonRoute);
           break;
         case 900:
           this.errorMsg = 'Invalid URL.';
-          this.redirectButtonText = 'Go to homepage';
+          this.redirectButtonText = gotoHomepage;
           this.redirectButtonRoute = '/';
           this.service.setSelectedTab('iteration');
           this.pollForAvailability(this.redirectButtonRoute);
           break;
         case 901:
           this.errorMsg = 'No project access.';
-          this.redirectButtonText = 'Go to homepage';
+          this.redirectButtonText = gotoHomepage;
           this.redirectButtonRoute = '/';
           this.service.setSelectedTab('iteration');
           this.pollForAvailability(this.redirectButtonRoute);
           break;
         default:
           this.errorMsg = 'Some error occurred';
-          this.redirectButtonText = 'Go to homepage';
+          this.redirectButtonText = gotoHomepage;
           this.redirectButtonRoute = '/';
           this.pollForAvailability(this.redirectButtonRoute);
           break;

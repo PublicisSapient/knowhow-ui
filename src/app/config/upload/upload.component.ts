@@ -251,6 +251,8 @@ export class UploadComponent implements OnInit {
 
     this.selectedView = 'logo_upload';
 
+    const btnActive = 'btn-active';
+
     if (this.isSuperAdmin) {
       this.items.unshift({
         label: 'Upload Logo',
@@ -267,19 +269,19 @@ export class UploadComponent implements OnInit {
       this.handleTepSelect('upload_tep');
       document
         .querySelector('.horizontal-tabs .btn-tab.pi-scrum-button')
-        ?.classList?.add('btn-active');
+        ?.classList?.add(btnActive);
       document
         .querySelector('.horizontal-tabs .btn-tab.pi-kanban-button')
-        ?.classList?.remove('btn-active');
+        ?.classList?.remove(btnActive);
     }
     if (!this.isSuperAdmin) {
       this.handleTepSelect('upload_tep');
       document
         .querySelector('.horizontal-tabs .btn-tab.pi-scrum-button')
-        ?.classList?.add('btn-active');
+        ?.classList?.add(btnActive);
       document
         .querySelector('.horizontal-tabs .btn-tab.pi-kanban-button')
-        ?.classList?.remove('btn-active');
+        ?.classList?.remove(btnActive);
     }
 
     this.kanban = false;
@@ -332,12 +334,13 @@ export class UploadComponent implements OnInit {
     this.getFilterDataOnLoad();
   }
   addActiveToTab() {
+    const btnActive = 'btn-active';
     document
       .querySelector('.horizontal-tabs .btn-tab.pi-scrum-button')
-      ?.classList?.add('btn-active');
+      ?.classList?.add(btnActive);
     document
       .querySelector('.horizontal-tabs .btn-tab.pi-kanban-button')
-      ?.classList?.remove('btn-active');
+      ?.classList?.remove(btnActive);
   }
   switchView(event) {
     switch (event.item.label) {
@@ -486,12 +489,13 @@ export class UploadComponent implements OnInit {
     const kanbanTarget = document.querySelector(
       '.horizontal-tabs .btn-tab.pi-kanban-button',
     );
+    const btnActive = 'btn-active';
     if (type === 'scrum') {
-      scrumTarget?.classList?.add('btn-active');
-      kanbanTarget?.classList?.remove('btn-active');
+      scrumTarget?.classList?.add(btnActive);
+      kanbanTarget?.classList?.remove(btnActive);
     } else {
-      scrumTarget?.classList?.remove('btn-active');
-      kanbanTarget?.classList?.add('btn-active');
+      scrumTarget?.classList?.remove(btnActive);
+      kanbanTarget?.classList?.add(btnActive);
     }
     this.kanban = type === 'scrum' ? false : true;
     this.startDate = '';
