@@ -12,11 +12,13 @@
 ## 🎯 Problem Solved
 
 **Before**: Your CI/CD shows "SonarQube: PASSED" but you don't know:
+
 - Which components have the most bugs?
 - Where is test coverage lowest?
 - Which new features introduce technical debt?
 
 **After**: See at a glance:
+
 - 🟢 Slingshot Dashboard: **95/100** (Excellent)
 - 🟡 Authentication Module: **68/100** (Fair) - 12 code smells, 65% coverage
 - 🔴 Legacy Reports: **32/100** (Critical) - 8 bugs, 4 vulnerabilities, 15% duplication
@@ -26,7 +28,9 @@
 ## ✨ Features
 
 ### 📊 Component Health Scoring
+
 Automated 0-100 health score based on:
+
 - 🐛 Bugs
 - 🛡️ Vulnerabilities
 - 💩 Code Smells
@@ -35,6 +39,7 @@ Automated 0-100 health score based on:
 - ⭐ SonarQube Ratings (A-E)
 
 ### 📱 Multiple Views
+
 ```
 📊 Grid View    →  Visual cards with health badges
 📊 List View    →  Sortable table with metrics
@@ -42,12 +47,14 @@ Automated 0-100 health score based on:
 ```
 
 ### 🔍 Advanced Filtering
+
 - Filter by health status (Excellent → Critical)
 - Search by component name/path
 - Show only problematic components
 - Multi-column sorting
 
 ### 💾 Export & Reporting
+
 - Export to CSV
 - CLI quality reports
 - CI/CD health checks
@@ -58,16 +65,19 @@ Automated 0-100 health score based on:
 ## 🚀 Quick Start
 
 ### 1. Run Analysis
+
 ```bash
 npm run sonar
 ```
 
 ### 2. View Dashboard
+
 ```
 http://localhost:4300/#/dashboard/Quality
 ```
 
 ### 3. Configure (First Time)
+
 ```
 SonarQube Server: https://your-sonarqube.com
 Project Key:      ENGINEERING.KPIDASHBOARD.UI
@@ -81,6 +91,7 @@ Token:            (optional) your-auth-token
 ## 📸 Screenshots
 
 ### Dashboard Overview
+
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │ 🛡️  Component-Wise Quality Dashboard                          │
@@ -149,29 +160,34 @@ Token:            (optional) your-auth-token
 
 ## 📚 Documentation
 
-| Document | Description |
-|----------|-------------|
-| **[Quick Start Guide](QUALITY_DASHBOARD_QUICKSTART.md)** | Get started in 5 minutes |
-| **[Setup Guide](QUALITY_DASHBOARD_SETUP.md)** | Comprehensive setup and configuration |
-| **[Implementation Summary](IMPLEMENTATION_SUMMARY.md)** | Technical details and architecture |
+| Document                                                 | Description                           |
+| -------------------------------------------------------- | ------------------------------------- |
+| **[Quick Start Guide](QUALITY_DASHBOARD_QUICKSTART.md)** | Get started in 5 minutes              |
+| **[Setup Guide](QUALITY_DASHBOARD_SETUP.md)**            | Comprehensive setup and configuration |
+| **[Implementation Summary](IMPLEMENTATION_SUMMARY.md)**  | Technical details and architecture    |
 
 ---
 
 ## 💻 CLI Tools
 
 ### Generate Quality Report
+
 ```bash
 npm run sonar:report
 ```
+
 Outputs console report + saves JSON to `quality-reports/`
 
 ### Check Health Threshold (CI/CD)
+
 ```bash
 npm run sonar:check
 ```
+
 Exit code 0 if health ≥ 75, otherwise 1
 
 ### Custom Threshold
+
 ```bash
 node scripts/sonarqube-helper.js --mode=check --threshold=80
 ```
@@ -191,16 +207,16 @@ node scripts/sonarqube-helper.js --mode=check --threshold=80
 
 ## 📈 Metrics Tracked
 
-| Metric | Description | Weight |
-|--------|-------------|--------|
-| Bugs | Number of bugs | High |
-| Vulnerabilities | Security issues | Very High |
-| Code Smells | Maintainability issues | Medium |
-| Coverage | Test coverage % | High |
-| Duplication | Code duplication % | Medium |
-| Maintainability | SonarQube rating A-E | Low |
-| Reliability | SonarQube rating A-E | Low |
-| Security | SonarQube rating A-E | Low |
+| Metric          | Description            | Weight    |
+| --------------- | ---------------------- | --------- |
+| Bugs            | Number of bugs         | High      |
+| Vulnerabilities | Security issues        | Very High |
+| Code Smells     | Maintainability issues | Medium    |
+| Coverage        | Test coverage %        | High      |
+| Duplication     | Code duplication %     | Medium    |
+| Maintainability | SonarQube rating A-E   | Low       |
+| Reliability     | SonarQube rating A-E   | Low       |
+| Security        | SonarQube rating A-E   | Low       |
 
 ---
 
@@ -247,6 +263,7 @@ The dashboard is Angular-specific, but the <code>sonarqube-helper.js</code> CLI 
 ## 🤝 Contributing
 
 Contributions welcome! Please:
+
 1. Read the setup guide
 2. Follow existing code style
 3. Add unit tests
@@ -269,7 +286,7 @@ Licensed under the Apache License, Version 2.0
 
 **Built by**: Sapient Engineering Team  
 **For**: KnowHOW Platform  
-**Purpose**: Making Code Quality Visible  
+**Purpose**: Making Code Quality Visible
 
 ---
 
@@ -281,4 +298,4 @@ Licensed under the Apache License, Version 2.0
 
 ---
 
-*"Quality is not an act, it is a habit." - Aristotle*
+_"Quality is not an act, it is a habit." - Aristotle_

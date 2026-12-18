@@ -8,6 +8,7 @@ This is developed using Angular 17.3.
 This project uses Angular 17.3 with PrimeNG for UI components. For a comprehensive list of all dependencies and their versions, see [TECH_STACK.md](TECH_STACK.md).
 
 **Key Technologies:**
+
 - **Framework:** Angular 17.3
 - **UI Components:** PrimeNG, Angular Material
 - **Charts:** Chart.js, D3.js
@@ -20,6 +21,7 @@ This repository uses GitGuardian via pre-commit hooks to scan your code before e
 ### Setup
 
 Run once after cloning:
+
 ```bash
 pip install pre-commit
 pre-commit install
@@ -28,6 +30,7 @@ pre-commit install
 ## Automated Dependency Tracking
 
 This project includes automated dependency drift tracking that:
+
 - ✅ Detects when `package.json` changes
 - ✅ Automatically generates a tech stack report (`TECH_STACK.md`)
 - ✅ Updates documentation with current versions
@@ -36,10 +39,13 @@ This project includes automated dependency drift tracking that:
 ### Manual Commands
 
 Generate or update the tech stack report:
+
 ```bash
 npm run tech-stack:report
 ```
 
 Check for dependency drift without updating README:
+
 ```bash
 npm run tech-stack:check
+```

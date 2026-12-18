@@ -43,6 +43,7 @@ open configure-dashboard.html
 ```
 
 Then:
+
 1. Fill in the form:
    - Server URL: `https://tools.publicis.sapient.com/sonar`
    - Project Key: `ENGINEERING.KPIDASHBOARD.UI`
@@ -57,20 +58,27 @@ Then:
 3. Paste and run:
 
    ```javascript
-   localStorage.setItem('sonarQubeConfig', JSON.stringify({
-     serverUrl: 'https://tools.publicis.sapient.com/sonar',
-     projectKey: 'ENGINEERING.KPIDASHBOARD.UI',
-     token: 'YOUR_TOKEN_HERE'  // Replace with your token or omit this line
-   }));
+   localStorage.setItem(
+     "sonarQubeConfig",
+     JSON.stringify({
+       serverUrl: "https://tools.publicis.sapient.com/sonar",
+       projectKey: "ENGINEERING.KPIDASHBOARD.UI",
+       token: "YOUR_TOKEN_HERE", // Replace with your token or omit this line
+     }),
+   );
    location.reload();
    ```
 
    **Without token**:
+
    ```javascript
-   localStorage.setItem('sonarQubeConfig', JSON.stringify({
-     serverUrl: 'https://tools.publicis.sapient.com/sonar',
-     projectKey: 'ENGINEERING.KPIDASHBOARD.UI'
-   }));
+   localStorage.setItem(
+     "sonarQubeConfig",
+     JSON.stringify({
+       serverUrl: "https://tools.publicis.sapient.com/sonar",
+       projectKey: "ENGINEERING.KPIDASHBOARD.UI",
+     }),
+   );
    location.reload();
    ```
 
@@ -107,16 +115,19 @@ After configuration, you should see:
 ## 🔗 Quick Links
 
 ### Dashboard
+
 ```
 http://localhost:4300/#/dashboard/QualitySonarDashboard
 ```
 
 ### SonarQube UI
+
 ```
 https://tools.publicis.sapient.com/sonar/dashboard?id=ENGINEERING.KPIDASHBOARD.UI
 ```
 
 ### Configuration Helper
+
 ```bash
 open configure-dashboard.html
 ```
@@ -149,16 +160,19 @@ npm run sonar:setup
 Once data loads, try these:
 
 ### 1. View Modes
+
 - **📊 Grid View**: Visual cards with health badges
 - **📋 List View**: Sortable table with metrics
 - **🌳 Tree View**: Hierarchical component structure
 
 ### 2. Filtering & Search
+
 - Filter by health status (Excellent/Good/Fair/Poor/Critical)
 - Search by component name or path
 - Toggle "Show Only Problematic" to see components needing attention
 
 ### 3. Sorting (in List View)
+
 - Click column headers to sort by:
   - Health Score
   - Bugs, Vulnerabilities, Code Smells
@@ -166,6 +180,7 @@ Once data loads, try these:
   - Component name
 
 ### 4. Export
+
 - Click "Export to CSV" to download all metrics
 - Timestamped filenames for tracking
 
@@ -176,10 +191,11 @@ Once data loads, try these:
 ### Issue: "Failed to load quality data"
 
 **Check**:
+
 1. Browser console (F12) for errors
 2. Configuration is correct:
    ```javascript
-   console.log(JSON.parse(localStorage.getItem('sonarQubeConfig')));
+   console.log(JSON.parse(localStorage.getItem("sonarQubeConfig")));
    ```
 3. SonarQube analysis completed: `npm run sonar`
 4. Server URL is correct: `https://tools.publicis.sapient.com/sonar` (no `/dashboard`)
@@ -187,6 +203,7 @@ Once data loads, try these:
 ### Issue: Still redirecting to Error page
 
 **Solution**:
+
 1. Clear browser cache: `Ctrl+Shift+R` (or `Cmd+Shift+R` on Mac)
 2. Verify you're using the correct URL with hash (#):
    ```
@@ -197,6 +214,7 @@ Once data loads, try these:
 ### Issue: "Not authorized" or "401 Unauthorized"
 
 **Solution**:
+
 1. Generate a new token in SonarQube:
    - Login to: https://tools.publicis.sapient.com/sonar
    - My Account → Security → Generate Tokens
@@ -207,12 +225,13 @@ Once data loads, try these:
 ### Issue: Page is blank
 
 **Solution**:
+
 1. Check if app is running: `npm start`
 2. Check browser console (F12) for errors
 3. Try opening in incognito/private mode
 4. Clear localStorage and reconfigure:
    ```javascript
-   localStorage.removeItem('sonarQubeConfig');
+   localStorage.removeItem("sonarQubeConfig");
    location.reload();
    ```
 

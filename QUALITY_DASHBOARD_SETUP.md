@@ -7,19 +7,22 @@ The **Component-Wise Quality Dashboard** is an internal quality monitoring tool 
 ## Features
 
 ✅ **Component-Level Health Scoring**: Automated health score (0-100) for each component based on:
+
 - Bugs
-- Vulnerabilities  
+- Vulnerabilities
 - Code Smells
 - Code Coverage
 - Code Duplication
 - SonarQube Ratings (Reliability, Security, Maintainability)
 
 ✅ **Multiple View Modes**:
+
 - **Grid View**: Card-based layout with visual health indicators
 - **List View**: Sortable table with detailed metrics
 - **Tree View**: Hierarchical component structure
 
 ✅ **Advanced Filtering**:
+
 - Filter by health status (Excellent, Good, Fair, Poor, Critical)
 - Search by component name or path
 - Show only problematic components
@@ -56,12 +59,13 @@ The health score is calculated out of 100 points with the following weights:
 
 - **Bugs**: -20 points maximum (higher bugs = more penalty)
 - **Vulnerabilities**: -25 points maximum (critical for security)
-- **Code Smells**: -15 points maximum  
+- **Code Smells**: -15 points maximum
 - **Code Coverage**: -20 points maximum (coverage below 80% penalized)
 - **Duplication**: -10 points maximum
 - **Ratings (Maintainability/Reliability/Security)**: -10 points maximum
 
 **Health Status Classification**:
+
 - **Excellent**: 90-100 points
 - **Good**: 75-89 points
 - **Fair**: 60-74 points
@@ -88,10 +92,12 @@ The health score is calculated out of 100 points with the following weights:
 When you first open the Quality Dashboard, you'll see a configuration dialog.
 
 **Required Fields**:
+
 - **SonarQube Server URL**: Your SonarQube server URL (e.g., `https://sonarqube.example.com`)
 - **Project Key**: Your project key (default: `ENGINEERING.KPIDASHBOARD.UI`)
 
 **Optional Field**:
+
 - **Authentication Token**: Your SonarQube token for secure API access
 
 The configuration is stored in `localStorage` so you won't need to re-enter it.
@@ -107,21 +113,27 @@ Or add it to your navigation menu.
 ### View Modes
 
 #### Grid View (Default)
+
 Displays components as cards with:
+
 - Component name and path
 - Health score badge
 - Key metrics (Bugs, Vulnerabilities, Code Smells, Coverage, Duplication)
 - Rating badges (Reliability, Security, Maintainability)
 
 #### List View
+
 Tabular view with:
+
 - Sortable columns
 - Visual coverage bar
 - Compact rating display
 - Better for scanning many components
 
 #### Tree View
+
 Hierarchical structure showing:
+
 - Component parent-child relationships
 - Health scores at each level
 - Expandable/collapsible nodes
@@ -129,6 +141,7 @@ Hierarchical structure showing:
 ### Filtering and Search
 
 **Filter by Health Status**:
+
 ```
 All | Excellent | Good | Fair | Poor | Critical
 ```
@@ -138,13 +151,15 @@ Type component name or path fragment to filter results.
 
 **Show Only Problematic**:
 Checkbox to show only components with:
+
 - Bugs > 0
-- Vulnerabilities > 0  
+- Vulnerabilities > 0
 - Code Smells > 10
 
 ### Exporting Data
 
 Click the **Export to CSV** button to download filtered data including:
+
 - Component name and path
 - Health score and status
 - All metrics (bugs, vulnerabilities, code smells, coverage, duplication, lines)
@@ -154,6 +169,7 @@ Filename format: `quality-dashboard-YYYY-MM-DD.csv`
 ## Integration with CI/CD
 
 ### Current Workflow
+
 ```bash
 # 1. Run SonarQube analysis
 npm run sonar
@@ -170,12 +186,14 @@ npm run sonar
 You could enhance the CI/CD pipeline to:
 
 1. **Fail builds on critical components**:
+
    ```bash
    # Parse component health from SonarQube API
    # Fail if any component has health score < 40
    ```
 
 2. **Generate quality reports**:
+
    ```bash
    # Auto-export CSV after each build
    # Archive as build artifact
@@ -195,11 +213,11 @@ Edit `src/app/model/sonarqube.model.ts`:
 
 ```typescript
 export const DEFAULT_METRIC_THRESHOLDS: MetricThresholds = {
-  bugs: { good: 0, fair: 5 },              // Adjust these values
+  bugs: { good: 0, fair: 5 }, // Adjust these values
   vulnerabilities: { good: 0, fair: 3 },
   codeSmells: { good: 10, fair: 50 },
   coverage: { good: 80, fair: 60 },
-  duplicatedLinesDensity: { good: 3, fair: 10 }
+  duplicatedLinesDensity: { good: 3, fair: 10 },
 };
 ```
 
@@ -221,11 +239,13 @@ Find the `calculateHealthScore()` method and adjust penalty weights.
 ### Endpoints Used
 
 1. **Quality Gate Status**
+
    ```
    GET /api/qualitygates/project_status?projectKey={key}
    ```
 
 2. **Project Metrics**
+
    ```
    GET /api/measures/component?component={key}&metricKeys={metrics}
    ```
@@ -254,12 +274,14 @@ Find the `calculateHealthScore()` method and adjust penalty weights.
 ### "Failed to load quality data"
 
 **Possible Causes**:
+
 1. SonarQube server URL is incorrect
 2. Project key doesn't match
 3. Network/CORS issues
 4. Authentication required but token not provided
 
 **Solutions**:
+
 - Verify server URL is accessible: `curl <sonarqube-url>/api/system/status`
 - Check project key in SonarQube UI
 - Add CORS headers to SonarQube if needed
@@ -268,11 +290,13 @@ Find the `calculateHealthScore()` method and adjust penalty weights.
 ### "No components found"
 
 **Possible Causes**:
+
 1. Project hasn't been analyzed by SonarQube yet
 2. No `src/` directory in the project structure
 3. Project key mismatch
 
 **Solutions**:
+
 - Run `npm run sonar` to analyze the project
 - Verify `src/` directory exists and has been analyzed
 - Check SonarQube UI for analyzed components
@@ -283,6 +307,7 @@ If accessing SonarQube from different domain:
 
 **Option 1: Configure SonarQube CORS** (Recommended)
 Add to `sonar.properties`:
+
 ```properties
 sonar.web.cors.allowOrigin=*
 sonar.web.cors.allowHeaders=*
@@ -290,6 +315,7 @@ sonar.web.cors.allowHeaders=*
 
 **Option 2: Use Proxy**
 Update `proxy.conf.json`:
+
 ```json
 {
   "/sonar-api": {
@@ -317,6 +343,7 @@ Then update service to use `/sonar-api` instead of full URL.
 ### Large Projects
 
 For projects with 100+ components:
+
 - Consider implementing pagination
 - Add lazy loading for tree view
 - Implement virtual scrolling for list view
@@ -328,6 +355,7 @@ For projects with 100+ components:
 ⚠️ **Warning**: The current implementation stores the SonarQube token in `localStorage`.
 
 **For Production**:
+
 1. Store tokens server-side
 2. Use backend API proxy for SonarQube calls
 3. Implement token encryption
@@ -340,6 +368,7 @@ Frontend → Backend API → SonarQube
 ```
 
 Benefits:
+
 - Tokens never exposed to client
 - Better error handling
 - Rate limiting
@@ -350,21 +379,25 @@ Benefits:
 ### Planned Features
 
 1. **Historical Trends**
+
    - Track health scores over time
    - Show improvement/degradation graphs
    - Compare against previous versions
 
 2. **Smart Alerts**
+
    - Email notifications for critical components
    - Slack/Teams integration
    - Threshold-based alerts
 
 3. **Team Ownership**
+
    - Map components to teams
    - Team-specific dashboards
    - Ownership-based filtering
 
 4. **AI Recommendations**
+
    - Suggest refactoring targets
    - Predict future quality issues
    - Prioritize technical debt
@@ -377,6 +410,7 @@ Benefits:
 ## Support
 
 For issues or questions:
+
 1. Check this documentation
 2. Review SonarQube API documentation
 3. Contact the development team

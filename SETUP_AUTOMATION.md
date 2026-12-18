@@ -3,6 +3,7 @@
 ## Prerequisites
 
 This automation requires:
+
 - ✅ Node.js (already installed - used by Angular)
 - ✅ Python 3 (for pre-commit hooks)
 - ✅ pip (Python package manager)
@@ -30,6 +31,7 @@ pre-commit install
 ```
 
 Expected output:
+
 ```
 pre-commit installed at .git/hooks/pre-commit
 ```
@@ -37,11 +39,13 @@ pre-commit installed at .git/hooks/pre-commit
 ### 3. Test the Setup
 
 #### Test the tech stack generator directly:
+
 ```bash
 npm run tech-stack:report
 ```
 
 Expected output:
+
 ```
 🔍 Generating Tech Stack Report...
 ✅ Tech stack report generated: TECH_STACK.md
@@ -52,12 +56,14 @@ Expected output:
 ```
 
 #### Test the pre-commit hook:
+
 ```bash
 # This will run ALL hooks against all files
 pre-commit run --all-files
 ```
 
 Expected output:
+
 ```
 ggshield................................................................Passed
 Check Dependency Changes.............................................Passed
@@ -122,6 +128,7 @@ git commit -m "chore: update PrimeNG to latest"
 ### "pre-commit: command not found"
 
 Install pre-commit:
+
 ```bash
 pip install pre-commit
 # or
@@ -131,6 +138,7 @@ brew install pre-commit
 ### "Permission denied" on check-dependency-changes.sh
 
 Make script executable:
+
 ```bash
 chmod +x scripts/check-dependency-changes.sh
 ```
@@ -138,6 +146,7 @@ chmod +x scripts/check-dependency-changes.sh
 ### Hook not running
 
 Reinstall hooks:
+
 ```bash
 pre-commit uninstall
 pre-commit install
@@ -146,6 +155,7 @@ pre-commit install
 ### Node.js not found
 
 Ensure Node.js is in PATH:
+
 ```bash
 which node
 node --version

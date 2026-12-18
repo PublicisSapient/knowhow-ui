@@ -5,9 +5,11 @@ This directory contains automation scripts for the KnowHOW UI project.
 ## 📁 Contents
 
 ### 1. `generate-tech-stack-report.js`
+
 **Purpose:** Main automation script for dependency tracking
 
 **What it does:**
+
 - Reads `package.json` and extracts all dependencies
 - Generates comprehensive `TECH_STACK.md` report
 - Updates `README.md` with current Angular version
@@ -15,6 +17,7 @@ This directory contains automation scripts for the KnowHOW UI project.
 - Provides timestamped audit trail
 
 **Usage:**
+
 ```bash
 # Full report generation
 node scripts/generate-tech-stack-report.js
@@ -31,6 +34,7 @@ npm run tech-stack:check
 ```
 
 **Key Features:**
+
 - ✅ Zero external dependencies (pure Node.js)
 - ✅ Extracts major/minor versions automatically
 - ✅ Categorizes dependencies logically
@@ -38,6 +42,7 @@ npm run tech-stack:check
 - ✅ Timestamp tracking
 
 **Output:**
+
 - Creates/updates `TECH_STACK.md`
 - Updates Angular version in `README.md`
 - Prints drift warnings to console
@@ -45,15 +50,18 @@ npm run tech-stack:check
 ---
 
 ### 2. `check-dependency-changes.sh`
+
 **Purpose:** Pre-commit hook wrapper script
 
 **What it does:**
+
 - Detects if `package.json` is staged for commit
 - Runs the tech stack generator automatically
 - Stages updated documentation files
 - Provides colored console output
 
 **Usage:**
+
 ```bash
 # Called automatically by pre-commit hook
 # Or test manually:
@@ -61,11 +69,13 @@ bash scripts/check-dependency-changes.sh
 ```
 
 **Integration:**
+
 - Configured in `.pre-commit-config.yaml`
 - Runs after GitGuardian security scan
 - Only triggers on `package.json` changes
 
 **Permissions:**
+
 ```bash
 # Ensure executable
 chmod +x scripts/check-dependency-changes.sh
@@ -74,15 +84,18 @@ chmod +x scripts/check-dependency-changes.sh
 ---
 
 ### 3. `check-precommit-setup.js`
+
 **Purpose:** Post-install reminder for pre-commit setup
 
 **What it does:**
+
 - Checks if pre-commit is installed
 - Verifies hooks are initialized
 - Provides helpful setup instructions
 - Runs automatically after `npm install`
 
 **Usage:**
+
 ```bash
 # Runs automatically on npm install
 # Or manually:
@@ -90,6 +103,7 @@ node scripts/check-precommit-setup.js
 ```
 
 **Output Examples:**
+
 ```
 ✅ Pre-commit setup complete!
 ✅ Automated dependency tracking is active
@@ -207,6 +221,7 @@ checkDependencyDrift() {
 ## 🧪 Testing
 
 ### Test Generator Script
+
 ```bash
 # Run generator directly
 node scripts/generate-tech-stack-report.js
@@ -216,6 +231,7 @@ cat TECH_STACK.md
 ```
 
 ### Test Pre-commit Hook
+
 ```bash
 # Test manually without committing
 bash scripts/check-dependency-changes.sh
@@ -228,6 +244,7 @@ pre-commit run --all-files
 ```
 
 ### Test Postinstall Script
+
 ```bash
 # Run manually
 node scripts/check-precommit-setup.js
@@ -239,6 +256,7 @@ npm install
 ## 📊 Output Examples
 
 ### Console Output (generate-tech-stack-report.js)
+
 ```
 🔍 Generating Tech Stack Report...
 
@@ -253,6 +271,7 @@ npm install
 ```
 
 ### Console Output with Drift (example)
+
 ```
 📊 Checking for dependency drift...
 
@@ -261,6 +280,7 @@ npm install
 ```
 
 ### Pre-commit Hook Output
+
 ```
 🔍 Checking for dependency changes...
 📦 package.json changes detected!
@@ -273,6 +293,7 @@ npm install
 ## 🐛 Troubleshooting
 
 ### Script Won't Execute
+
 ```bash
 # Check Node.js
 node --version
@@ -282,12 +303,14 @@ ls -la scripts/generate-tech-stack-report.js
 ```
 
 ### Permission Denied
+
 ```bash
 # Make executable
 chmod +x scripts/check-dependency-changes.sh
 ```
 
 ### Pre-commit Hook Not Running
+
 ```bash
 # Reinstall hooks
 pre-commit uninstall
@@ -298,6 +321,7 @@ ls -la .git/hooks/pre-commit
 ```
 
 ### Generated Report is Wrong
+
 ```bash
 # Check package.json is valid JSON
 cat package.json | jq .
@@ -326,6 +350,7 @@ Safe to run in CI/CD pipelines! ✅
 ## 📝 Maintenance
 
 These scripts are designed to be **zero-maintenance**:
+
 - No external dependencies to update
 - Pure Node.js standard library
 - No breaking changes expected
@@ -334,6 +359,7 @@ These scripts are designed to be **zero-maintenance**:
 ## 🎯 Performance
 
 All scripts are fast and lightweight:
+
 - **generate-tech-stack-report.js**: ~50ms execution time
 - **check-dependency-changes.sh**: ~100ms execution time
 - **check-precommit-setup.js**: ~20ms execution time
