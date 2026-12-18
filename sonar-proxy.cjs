@@ -8,31 +8,31 @@
  * Then open:  http://localhost:7474/sonar-dashboard.html
  */
 
-const http   = require('http');
-const https  = require('https');
-const fs     = require('fs');
-const path   = require('path');
-const url    = require('url');
+const http = require('http');
+const https = require('https');
+const fs = require('fs');
+const path = require('path');
+const url = require('url');
 
-const PORT        = 7474;
-const SONAR_HOST  = 'tools.publicis.sapient.com';
-const SONAR_BASE  = '/sonar';
-const STATIC_ROOT = __dirname;   // serve files from the project root
+const PORT = 7474;
+const SONAR_HOST = 'tools.publicis.sapient.com';
+const SONAR_BASE = '/sonar';
+const STATIC_ROOT = __dirname; // serve files from the project root
 
 // ── MIME types for the static file server ──────────────────────────────────
 const MIME = {
   '.html': 'text/html',
-  '.css':  'text/css',
-  '.js':   'application/javascript',
+  '.css': 'text/css',
+  '.js': 'application/javascript',
   '.json': 'application/json',
-  '.png':  'image/png',
-  '.svg':  'image/svg+xml',
-  '.ico':  'image/x-icon',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
 };
 
 // ── CORS headers added to every response ──────────────────────────────────
 function cors(res) {
-  res.setHeader('Access-Control-Allow-Origin',  '*');
+  res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
 }
@@ -43,10 +43,12 @@ const server = http.createServer((req, res) => {
 
   // Pre-flight
   if (req.method === 'OPTIONS') {
-    res.writeHead(204); res.end(); return;
+    res.writeHead(204);
+    res.end();
+    return;
   }
 
-  const parsed   = url.parse(req.url, true);
+  const parsed = url.parse(req.url, true);
   const pathname = parsed.pathname || '/';
 
   // ── /proxy/* → forward to SonarQube ─────────────────────────────────────
@@ -56,17 +58,17 @@ const server = http.createServer((req, res) => {
 
     const options = {
       hostname: SONAR_HOST,
-      port:     443,
-      path:     sonarPath,
-      method:   req.method,
+      port: 443,
+      path: sonarPath,
+      method: req.method,
       headers: {
-        'Authorization': req.headers['authorization'] || '',
-        'Accept':        'application/json',
-        'User-Agent':    'sonar-dashboard-proxy/1.0',
+        Authorization: req.headers['authorization'] || '',
+        Accept: 'application/json',
+        'User-Agent': 'sonar-dashboard-proxy/1.0',
       },
     };
 
-    const proxyReq = https.request(options, proxyRes => {
+    const proxyReq = https.request(options, (proxyRes) => {
       res.writeHead(proxyRes.statusCode, {
         'Content-Type': proxyRes.headers['content-type'] || 'application/json',
         'Access-Control-Allow-Origin': '*',
@@ -74,10 +76,12 @@ const server = http.createServer((req, res) => {
       proxyRes.pipe(res, { end: true });
     });
 
-    proxyReq.on('error', err => {
+    proxyReq.on('error', (err) => {
       console.error('[proxy] error:', err.message);
       res.writeHead(502, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ errors: [{ msg: `Proxy error: ${err.message}` }] }));
+      res.end(
+        JSON.stringify({ errors: [{ msg: `Proxy error: ${err.message}` }] }),
+      );
     });
 
     req.pipe(proxyReq, { end: true });
@@ -85,10 +89,15 @@ const server = http.createServer((req, res) => {
   }
 
   // ── Static file server ────────────────────────────────────────────────────
-  let filePath = path.join(STATIC_ROOT, pathname === '/' ? '/sonar-dashboard.html' : pathname);
+  let filePath = path.join(
+    STATIC_ROOT,
+    pathname === '/' ? '/sonar-dashboard.html' : pathname,
+  );
   // Safety: don't escape the project root
   if (!filePath.startsWith(STATIC_ROOT)) {
-    res.writeHead(403); res.end('Forbidden'); return;
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
   }
 
   fs.stat(filePath, (err, stat) => {
@@ -97,7 +106,7 @@ const server = http.createServer((req, res) => {
       res.end(`Not found: ${pathname}`);
       return;
     }
-    const ext  = path.extname(filePath).toLowerCase();
+    const ext = path.extname(filePath).toLowerCase();
     const mime = MIME[ext] || 'application/octet-stream';
     res.writeHead(200, { 'Content-Type': mime });
     fs.createReadStream(filePath).pipe(res);
