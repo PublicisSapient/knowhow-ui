@@ -360,13 +360,29 @@ export class ToolMenuComponent implements OnInit {
                   (tool) => tool.toolName === 'Rally',
                 )[0]?.updatedAt,
               },
+              {
+                toolName: 'Slingshot',
+                category: 'AI Tool',
+                description: '-',
+                icon: 'fab fa-atlassian',
+                routerLink: `/dashboard/Config/ConfigSettings/${this.selectedProject.id}/JiraConfig`,
+                queryParams1: 'Slingshot',
+                index: 15,
+                connectionName: this.uniqueTools.filter(
+                  (tool) => tool.toolName === 'Slingshot',
+                )[0]?.connectionName,
+                updatedAt: this.uniqueTools.filter(
+                  (tool) => tool.toolName === 'Slingshot',
+                )[0]?.updatedAt,
+              },
             ];
           }
           const jiraOrAzure = response['data']?.filter(
             (tool) =>
               tool.toolName === 'Jira' ||
               tool.toolName === 'Azure' ||
-              tool.toolName === 'Rally',
+              tool.toolName === 'Rally' ||
+              tool.toolName === 'Slingshot',
           );
           if (jiraOrAzure.length) {
             const fakeEvent = {

@@ -431,6 +431,19 @@ export class ConnectionListComponent implements OnInit {
         'sharedConnection',
       ],
     },
+    {
+      connectionType: 'Slingshot',
+      connectionLabel: 'Slingshot',
+      categoryValue: 'aiTool',
+      categoryLabel: 'AI Tool',
+      labels: [
+        this.connectionTypeStr,
+        this.connectionNameStr,
+        'Personal Access Token',
+        this.shareConnectionStr,
+      ],
+      inputFields: ['type', 'connectionName', 'password', 'sharedConnection'],
+    },
   ];
 
   enableDisableOnToggle = {
@@ -718,6 +731,19 @@ export class ConnectionListComponent implements OnInit {
     {
       label: 'ArgoCD',
       value: 'ArgoCD',
+      connectionTableCols: [
+        {
+          field: 'connectionName',
+          header: this.connectionNameStr,
+          class: 'long-text',
+        },
+        { field: 'baseUrl', header: 'Base URL', class: 'long-text' },
+        { field: 'username', header: 'User Name', class: 'long-text' },
+      ],
+    },
+    {
+      label: 'Slingshot',
+      value: 'Slingshot',
       connectionTableCols: [
         {
           field: 'connectionName',

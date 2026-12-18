@@ -106,7 +106,8 @@
                   formTitle?.toLowerCase() == 'jiratest' ||
                   formTitle?.toLowerCase() == 'azure boards' ||
                   formTitle?.toLowerCase() == 'zephyr' ||
-                  formTitle?.toLowerCase() == 'rally'
+                  formTitle?.toLowerCase() == 'rally' ||
+                  formTitle?.toLowerCase() == 'slingshot'
                 ">
                 Edit
               </th>
@@ -118,7 +119,8 @@
                   formTitle?.toLowerCase() !== 'jiratest' &&
                   formTitle?.toLowerCase() !== 'azure boards' &&
                   formTitle?.toLowerCase() !== 'zephyr' &&
-                  formTitle?.toLowerCase() !== 'rally'
+                  formTitle?.toLowerCase() !== 'rally' &&
+                  formTitle?.toLowerCase() !== 'slingshot'
                 ">
                 Delete
               </th>
@@ -169,7 +171,8 @@
                   formTitle?.toLowerCase() == 'rally' ||
                   formTitle?.toLowerCase() == 'jiratest' ||
                   formTitle?.toLowerCase() == 'azure boards' ||
-                  formTitle?.toLowerCase() == 'zephyr'
+                  formTitle?.toLowerCase() == 'zephyr' ||
+                  formTitle?.toLowerCase() == 'slingshot'
                 ">
                 <div
                   class="action-btns p-d-flex p-justify-center"
@@ -188,7 +191,8 @@
                   formTitle?.toLowerCase() !== 'rally' &&
                   formTitle?.toLowerCase() !== 'jiratest' &&
                   formTitle?.toLowerCase() !== 'azure boards' &&
-                  formTitle?.toLowerCase() !== 'zephyr'
+                  formTitle?.toLowerCase() !== 'zephyr' &&
+                  formTitle?.toLowerCase() !== 'slingshot'
                 ">
                 <div
                   class="action-btns p-d-flex p-justify-center"
@@ -645,37 +649,79 @@
                             form_elem.label
                           }}</label>
                           <ng-container *ngIf="form_elem.id !== 'branch'">
-                            <p-dropdown
-                              id="{{ form_elem.id }}"
-                              [options]="getOptionList(form_elem.id)"
-                              [autoDisplayFirst]="false"
-                              formControlName="{{ form_elem.id }}"
-                              (onChange)="
-                                form_elem.changeHandler(
-                                  $event.value,
-                                  form_elem.id
-                                )
-                              "
-                              styleClass="p-column-filter"
-                              [showClear]="false"
-                              placeholder="Select Your Option"
-                              [optionLabel]="'name'"
-                              [optionValue]="'code'"
-                              [filter]="form_elem.filterValue"
-                              [filterBy]="form_elem.filterByName"
-                              [dropdownIcon]="
-                                form_elem.isLoading
-                                  ? 'pi pi-spinner pi-spin'
-                                  : 'pi pi-chevron-down'
-                              "
-                              [emptyMessage]="
-                                form_elem.isLoading
-                                  ? 'Loading...'
-                                  : 'No results found'
-                              "
-                              tabindex="0"
-                              [attr.aria-label]="form_elem.label">
-                            </p-dropdown>
+                            <ng-container *ngIf="form_elem.id !== 'connectionName'">
+                              <p-dropdown
+                                id="{{ form_elem.id }}"
+                                [options]="getOptionList(form_elem.id)"
+                                [autoDisplayFirst]="false"
+                                formControlName="{{ form_elem.id }}"
+                                (onChange)="
+                                  form_elem.changeHandler(
+                                    $event.value,
+                                    form_elem.id
+                                  )
+                                "
+                                styleClass="p-column-filter"
+                                [showClear]="false"
+                                placeholder="Select Your Option"
+                                [optionLabel]="'name'"
+                                [optionValue]="'code'"
+                                [filter]="form_elem.filterValue"
+                                [filterBy]="form_elem.filterByName"
+                                [dropdownIcon]="
+                                  form_elem.isLoading
+                                    ? 'pi pi-spinner pi-spin'
+                                    : 'pi pi-chevron-down'
+                                "
+                                [emptyMessage]="
+                                  form_elem.isLoading
+                                    ? 'Loading...'
+                                    : 'No results found'
+                                "
+                                tabindex="0"
+                                [attr.aria-label]="form_elem.label">
+                              </p-dropdown>
+                            </ng-container>
+                            <ng-container *ngIf="form_elem.id === 'connectionName'">
+                              <p-dropdown
+                                id="{{ form_elem.id }}"
+                                [options]="slingshotProject"
+                                [autoDisplayFirst]="false"
+                                formControlName="{{ form_elem.id }}"
+                                (onChange)="form_elem.changeHandler($event.value)"
+                                styleClass="p-column-filter"
+                                [showClear]="false"
+                                placeholder="Select Your Option"
+                                [(ngModel)]="form_elem.model"
+                                [dropdownIcon]="
+                                  form_elem.isLoading
+                                    ? 'pi pi-spinner pi-spin'
+                                    : 'pi pi-chevron-down'
+                                "
+                                [emptyMessage]="
+                                  form_elem.isLoading
+                                    ? 'Loading...'
+                                    : 'No results found'
+                                "
+                                tabindex="0"
+                                [attr.aria-label]="form_elem.label">
+
+                                <ng-template pTemplate="item" let-project>
+                                  <div class="p-d-flex p-flex-column">
+                                    <strong>{{ project.name }}</strong>
+                                    <small>{{ project.giturl || 'No URL available' }}</small>
+                                  </div>
+                                </ng-template>
+
+                                <ng-template pTemplate="selectedItem" let-project>
+                                  <div *ngIf="project" class="p-d-flex p-flex-column">
+                                    <strong>{{ project.name }}</strong>
+                                    <small>{{ project.giturl || 'No URL available' }}</small>
+                                  </div>
+                                </ng-template>
+
+                              </p-dropdown>
+                            </ng-container>
                           </ng-container>
                           <ng-container *ngIf="form_elem.id === 'branch'">
                             <p-dropdown
@@ -706,6 +752,7 @@
                               [attr.aria-label]="form_elem.label">
                             </p-dropdown>
                           </ng-container>
+
                         </ng-container>
                       </div>
                       <!-- New Changes for scmtools -->
@@ -801,6 +848,7 @@
                             aria-label="Scan or Refresh Repositories"></button>
                         </div>
                       </div>
+
                     </div>
                   </div>
                 </ng-container>

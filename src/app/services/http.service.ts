@@ -254,6 +254,7 @@ export class HttpService {
     this.baseUrl + '/api/v1/ai-usage/stats?levelName=';
   private readonly performanceSummaryURL = `${this.baseUrl}/api/team/performance/summary`;
   private readonly appConfigurationUrl = `${this.baseUrl}/api/config`;
+  private readonly slingshotProjectsUrl = `${this.baseUrl}/api/slingshot/projects`;
 
   constructor(
     private readonly router: Router,
@@ -1417,7 +1418,7 @@ export class HttpService {
     );
   }
 
-  getAiUsagaStatsDetails(levelName: string): Observable<any> {
+  getAiUsageStatsDetails(levelName: string): Observable<any> {
     return this.http.get<any>(
       `${this.getAiUsagaStats}${levelName.toLocaleLowerCase()}`,
     );
@@ -1429,5 +1430,9 @@ export class HttpService {
 
   getAppConfigurationDetails() {
     return this.http.get<any>(this.appConfigurationUrl);
+  }
+
+  getSlingshotProjectsUrl(connectionID: string): Observable<any> {
+    return this.http.get<any>(`${this.slingshotProjectsUrl}/${connectionID}`);
   }
 }

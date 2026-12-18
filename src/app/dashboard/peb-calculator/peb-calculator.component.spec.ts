@@ -38,7 +38,7 @@ class MockHttpService {
   getPebProductivityDetailsData() {
     return of({ success: false });
   }
-  getAiUsagaStatsDetails() {
+  getAiUsageStatsDetails() {
     return of({ data: { summary: { usageSummary: { userCount: null } } } });
   }
 }
@@ -375,7 +375,7 @@ describe('PebCalculatorComponent', () => {
   // ─── getAiUasgestatsDetails ───────────────────────────────────────────────
 
   it('should patch devCountControl when getAiUasgestatsDetails returns a userCount', fakeAsync(() => {
-    spyOn(mockHttpService, 'getAiUsagaStatsDetails').and.returnValue(
+    spyOn(mockHttpService, 'getAiUsageStatsDetails').and.returnValue(
       of({ data: { summary: { usageSummary: { userCount: 42 } } } }),
     );
     component['pendingApiCalls'] = 1;
@@ -389,7 +389,7 @@ describe('PebCalculatorComponent', () => {
   }));
 
   it('should not patch devCountControl when userCount is null', fakeAsync(() => {
-    spyOn(mockHttpService, 'getAiUsagaStatsDetails').and.returnValue(
+    spyOn(mockHttpService, 'getAiUsageStatsDetails').and.returnValue(
       of({ data: { summary: { usageSummary: { userCount: null } } } }),
     );
     component.pebForm.get('devCountControl').setValue(99);
@@ -404,7 +404,7 @@ describe('PebCalculatorComponent', () => {
   }));
 
   it('should handle error in getAiUasgestatsDetails gracefully', fakeAsync(() => {
-    spyOn(mockHttpService, 'getAiUsagaStatsDetails').and.returnValue(
+    spyOn(mockHttpService, 'getAiUsageStatsDetails').and.returnValue(
       throwError(() => new Error('ai error')),
     );
     component['pendingApiCalls'] = 1;
@@ -762,7 +762,7 @@ describe('PebCalculatorComponent', () => {
 
     it('should unsubscribe sub$ on destroy if it exists', fakeAsync(() => {
       component.selectedType = 'scrum';
-      spyOn(mockHttpService, 'getAiUsagaStatsDetails').and.returnValue(
+      spyOn(mockHttpService, 'getAiUsageStatsDetails').and.returnValue(
         of({}) as any,
       );
       component['pendingApiCalls'] = 1;

@@ -407,7 +407,7 @@ export class PebCalculatorComponent implements OnInit, OnDestroy {
 
   getAiUasgestatsDetails(selectedLevel: string): void {
     this.sub$ = this.httpService
-      .getAiUsagaStatsDetails(selectedLevel)
+      .getAiUsageStatsDetails(selectedLevel)
       .subscribe({
         next: (res: any) => {
           const summary = res?.data?.summary?.usageSummary;

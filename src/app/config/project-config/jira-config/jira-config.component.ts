@@ -126,6 +126,7 @@ export class JiraConfigComponent implements OnInit {
   currentFormElement: any;
   branchAndRepoDropdown: any = [];
   branchListItems: any = [];
+  slingshotProject: { name: string; url: string }[] = [];
   filterText: any;
   selected = [1];
   originalConfigTools = [];
@@ -532,6 +533,10 @@ export class JiraConfigComponent implements OnInit {
       this.toolForm.get('team').reset();
       this.fetchTeams(this);
       this.isLoading = false;
+    }
+
+    if (this.urlParam === 'Slingshot') {
+      this.fetchProjects(connectionId);
     }
   }
 
@@ -2702,6 +2707,42 @@ export class JiraConfigComponent implements OnInit {
           };
         }
         break;
+      case 'Slingshot':
+        {
+          this.formTitle = 'Slingshot';
+          this.connectionTableCols = [
+            {
+              field: 'connectionName',
+              header: 'Project Name',
+              class: 'long-text',
+            },
+          ];
+
+          this.configuredToolTableCols = [
+            {
+              field: 'connectionName',
+              header: 'Project Name',
+              class: 'long-text',
+            },
+          ];
+
+          this.formTemplate = {
+            group: 'Slingshot',
+            elements: [
+              {
+                type: 'dropdown',
+                label: 'Project Name',
+                id: 'connectionName',
+                validators: ['required'],
+                options: 'slingshotProjectDropdown',
+                containerClass: 'p-sm-6',
+                show: true,
+                tooltip: `Project name to access Slingshot data.`,
+              },
+            ],
+          };
+        }
+        break;
     }
 
     const group = {};
@@ -3004,6 +3045,10 @@ export class JiraConfigComponent implements OnInit {
         if (submitData['team']) {
           submitData['team'] = submitData['team'].name;
         }
+        delete submitData['boards'];
+      }
+
+      if (this.urlParam === 'Slingshot') {
         delete submitData['boards'];
       }
       this.http
@@ -3734,6 +3779,39 @@ export class JiraConfigComponent implements OnInit {
         this.messenger.add({
           severity: 'error',
           summary: err?.error?.message || 'Failed to trigger scan',
+        });
+      },
+    );
+  }
+
+  // Fetch project list along with URL
+  private fetchProjects(connectionId: string) {
+    if (!connectionId) {
+      return;
+    }
+    this.http.getSlingshotProjectsUrl(connectionId).subscribe(
+      (resp: any) => {
+        try {
+          console.log('Projects response:', resp.data);
+          this.slingshotProject = resp.data.map(
+            (project: { name: any; giturl: any }) => ({
+              name: project.name || '',
+              giturl: project.giturl || '',
+            }),
+          );
+        } catch (e) {
+          // this.projectList = [];
+          this.messenger.add({
+            severity: 'error',
+            summary: 'Unable to parse projects response',
+          });
+        }
+      },
+      (err) => {
+        // this.projectList = [];
+        this.messenger.add({
+          severity: 'error',
+          summary: err?.error?.message || 'Failed to load projects',
         });
       },
     );
