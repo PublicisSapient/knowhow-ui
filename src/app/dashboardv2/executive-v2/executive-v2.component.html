@@ -232,7 +232,7 @@
                         <ng-container *ngIf="!noTabAccess; else noDataAccess">
                           <ng-container
                             *ngIf="kpi?.kpiDetail?.chartType; else showTable">
-                            <div [ngSwitch]="kpi?.kpiDetail?.chartType">
+                            <div [ngSwitch]="periodChartCase(kpi)">
                               <ng-container *ngIf="!kpiLoader.has(kpi?.kpiId)">
                                 <ng-container *ngIf="!(showChart === 'table')">
                                   <ng-container *ngSwitchCase="'stackedColumn'">
@@ -1161,6 +1161,10 @@
                                       <div class="stacked-area-chart">
                                         <app-stacked-area-chart
                                           [kpiId]="kpi?.kpiId"
+                                          [columns]="
+                                            kpi?.kpiDetail?.chartType ===
+                                            'stacked-column'
+                                          "
                                           [indexAxis]="
                                             isPeriodStackedKpi(kpi.kpiId)
                                           "

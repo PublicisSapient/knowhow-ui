@@ -3648,7 +3648,7 @@ describe('ExecutiveV2Component', () => {
       },
       {
         kpiId: 'kpi234',
-        kpiDetail: { chartType: 'stackedColumn', kpiFilter: 'dropDown' },
+        kpiDetail: { chartType: 'stacked-column', kpiFilter: 'dropDown' },
       },
       {
         kpiId: 'kpi142',

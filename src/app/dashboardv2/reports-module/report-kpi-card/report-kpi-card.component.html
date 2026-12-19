@@ -363,6 +363,14 @@
           <ng-container *ngSwitchCase="'pieChart'">
             <app-piechart [data]="currentChartData"></app-piechart>
           </ng-container>
+          <ng-container *ngSwitchCase="'stacked-column'">
+            <ng-container>
+              <app-stacked-area-chart
+                [kpiId]="kpiData?.kpiId"
+                [columns]="true"
+                [data]="currentChartData"></app-stacked-area-chart>
+            </ng-container>
+          </ng-container>
           <ng-container *ngSwitchCase="'stacked-area'">
             <ng-container>
               <app-stacked-area-chart

@@ -947,7 +947,7 @@ export class KpiCardV2Component implements OnInit, OnChanges {
   isPeriodChart(): boolean {
     const detail = this.kpiData?.kpiDetail;
     return (
-      ['stacked-area', 'stackedColumn'].includes(detail?.chartType) &&
+      ['stacked-area', 'stacked-column'].includes(detail?.chartType) &&
       detail?.kpiFilter?.toLowerCase() === 'dropdown'
     );
   }

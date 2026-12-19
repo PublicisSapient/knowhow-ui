@@ -249,7 +249,7 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
   }
 
   /** Chart types of the period KPIs; their points are {date | sSprintName, value} items, not per-project series. */
-  readonly periodChartTypes: string[] = ['stacked-area', 'stackedColumn'];
+  readonly periodChartTypes: string[] = ['stacked-area', 'stacked-column'];
 
   /** The colour mapping works on per-project series and would flatten the period points. */
   skipsColourMapping(kpiId: string): boolean {
@@ -257,6 +257,12 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
       this.getChartType(kpiId) === 'stacked-area' ||
       this.isPeriodStackedKpi(kpiId)
     );
+  }
+
+  /** stacked-column is drawn by the stacked-area chart component (columns mode), so it shares its template case */
+  periodChartCase(kpi): string {
+    const chartType = kpi?.kpiDetail?.chartType;
+    return chartType === 'stacked-column' ? 'stacked-area' : chartType;
   }
 
   isTimeFilterKpi(kpiId: string): boolean {

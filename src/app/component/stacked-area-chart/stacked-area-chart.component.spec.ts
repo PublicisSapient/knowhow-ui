@@ -66,6 +66,55 @@ describe('StackedAreaChartComponent', () => {
     expect(labels).toContain('Cost');
   }));
 
+  it('should draw one column per period and series, numbered 1..N on the x axis, in columns mode', fakeAsync(() => {
+    component.ngAfterViewInit();
+    tick();
+    component.columns = true;
+    component.indexAxis = true;
+    component.xCaption = 'Weeks';
+    component.thresholdValue = 12;
+    component.data = [
+      {
+        date: '2026-12-07T00:00:00Z',
+        sSprintName: 'w1',
+        value: { A: 2, B: 0 },
+      },
+      {
+        date: '2026-12-14T00:00:00Z',
+        sSprintName: 'w2',
+        value: { A: 3, B: 4 },
+      },
+    ];
+
+    component.draw();
+
+    const svg = d3.select(component.elem).select('svg');
+    // 2 periods x 2 series, no areas
+    expect(svg.selectAll('g.col-layer rect').size()).toBe(4);
+    expect(svg.selectAll('path[class*="myArea"]').size()).toBe(0);
+    const ticks = svg
+      .selectAll('.tick text')
+      .nodes()
+      .map((n: any) => n.textContent);
+    expect(ticks).toContain('1');
+    expect(ticks).toContain('2');
+    // the target line sits inside the plot
+    expect(svg.selectAll('line.thresholdline').size()).toBe(1);
+    // and the X-Axis legend lists the period names
+    expect(
+      d3.select(component.elem).select('.period-legend-container').size(),
+    ).toBe(1);
+  }));
+
+  it('should keep drawing areas, with no columns, when columns mode is off', fakeAsync(() => {
+    component.ngAfterViewInit();
+    tick();
+    component.draw();
+
+    const svg = d3.select(component.elem).select('svg');
+    expect(svg.selectAll('g.col-layer rect').size()).toBe(0);
+    expect(svg.selectAll('path').size()).toBeGreaterThan(0);
+  }));
   it('should show value and percentage share in the tooltip, with the name escaped', () => {
     const row = { date: '2026-12-14', 'gpt-5.4-mini': 30, 'gpt-5': 10 };
 
@@ -77,6 +126,21 @@ describe('StackedAreaChartComponent', () => {
     expect(html).toContain('gpt-5.4-mini');
     expect(html).toContain('30 (75.00%)');
     expect(component.getTooltipHtml(row, '<b>x</b>', [])).not.toContain('<b>');
+  });
+
+  it('should show the period name in the tooltip when the data carries one, else the date', () => {
+    const base = { date: '2026-11-23T00:00:00Z', A: 1 };
+
+    expect(
+      component.getTooltipHtml(
+        { ...base, sSprintName: 'Nov 23 - Dec 20' },
+        'A',
+        ['A'],
+      ),
+    ).toContain('Nov 23 - Dec 20');
+    expect(component.getTooltipHtml(base, 'A', ['A'])).toContain(
+      '2026-11-23T00:00:00Z',
+    );
   });
 
   it('should highlight a series whose name has spaces and dots without error', fakeAsync(() => {

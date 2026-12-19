@@ -2993,7 +2993,7 @@ describe('KpiCardV2Component', () => {
   });
   it('should treat stacked charts with a dropdown filter as period charts', () => {
     component.kpiData = {
-      kpiDetail: { chartType: 'stackedColumn', kpiFilter: 'dropDown' },
+      kpiDetail: { chartType: 'stacked-column', kpiFilter: 'dropDown' },
     };
     expect(component.isPeriodChart()).toBeTrue();
     component.kpiData = {

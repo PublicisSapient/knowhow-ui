@@ -28,6 +28,8 @@ export class StackedAreaChartComponent
   @Input() xCaption = 'Time';
   @Input() yCaption = 'Count';
   @Input() indexAxis = false;
+  /** draw the periods as stacked columns instead of a stacked area */
+  @Input() columns = false;
   @Input() thresholdValue: any;
   periodLegendOpen = false;
   private instanceId = `stacked-area-${instanceCounter++}`;
@@ -214,7 +216,22 @@ export class StackedAreaChartComponent
     // indexAxis: label the periods 1..N like the line charts (full names are in the X-Axis Legend);
     // otherwise keep the original time ticks used by the other stacked-area KPIs.
     const periodDates = data.map((d) => new Date(d.date));
+    // columns: one band per period, numbered 1..N like the line cards
+    const xBand = d3
+      .scaleBand<string>()
+      .domain(data.map((d) => d.date))
+      .range([0, width])
+      .paddingInner(0.25)
+      .paddingOuter(0.15);
     const buildAxis = () => {
+      if (this.columns) {
+        const step = Math.max(1, Math.ceil((data.length * 28) / (width || 1)));
+        return d3
+          .axisBottom(xBand)
+          .tickValues(xBand.domain().filter((_, i) => i % step === 0))
+          .tickFormat((d: string) => String(xBand.domain().indexOf(d) + 1))
+          .tickSizeOuter(0);
+      }
       if (!this.indexAxis) {
         return d3.axisBottom(x).ticks(5);
       }
@@ -295,21 +312,50 @@ export class StackedAreaChartComponent
         return y(d[1]);
       });
 
-    // Show the areas
-    areaChart
-      .selectAll('mylayers')
-      .data(stackedData)
-      .join('path')
-      .attr('class', function (d) {
-        return `${'myArea-' + kpiId}` + ' series-' + keys.indexOf(d.key);
-      })
-      .style('fill', function (d) {
-        return color(d.key);
-      })
-      .attr('d', area);
+    // Show the areas, or the stacked columns
+    let hitArea;
+    if (this.columns) {
+      areaChart
+        .selectAll('g.col-layer')
+        .data(stackedData)
+        .join('g')
+        .attr('class', function (d) {
+          return `col-layer myArea-${kpiId} series-${keys.indexOf(d.key)}`;
+        })
+        .style('fill', function (d) {
+          return color(d.key);
+        })
+        .selectAll('rect')
+        .data((d) => d)
+        .join('rect')
+        .attr('x', (d) => xBand(d.data.date))
+        .attr('y', (d) => y(d[1]))
+        .attr('height', (d) => Math.max(0, y(d[0]) - y(d[1])))
+        .attr('width', xBand.bandwidth());
+      // columns have no zoom: an invisible layer catches the mouse for the tooltip
+      hitArea = areaChart
+        .append('rect')
+        .attr('class', 'brush')
+        .attr('width', width)
+        .attr('height', height)
+        .style('fill', 'none')
+        .style('pointer-events', 'all');
+    } else {
+      areaChart
+        .selectAll('mylayers')
+        .data(stackedData)
+        .join('path')
+        .attr('class', function (d) {
+          return `${'myArea-' + kpiId}` + ' series-' + keys.indexOf(d.key);
+        })
+        .style('fill', function (d) {
+          return color(d.key);
+        })
+        .attr('d', area);
 
-    // Add the brushing
-    areaChart.append('g').attr('class', 'brush').call(brush);
+      // Add the brushing
+      hitArea = areaChart.append('g').attr('class', 'brush').call(brush);
+    }
 
     // Hover tooltip: series, value and its share of the stack at that date
     d3.selectAll(`.${this.instanceId}-tooltip`).remove();
@@ -326,13 +372,17 @@ export class StackedAreaChartComponent
       .style('border-radius', '4px')
       .style('font-size', '13px')
       .style('z-index', '1000');
-    areaChart
-      .select('.brush')
+    hitArea
       .on('mousemove.tip', (event) => {
         const [mx, my] = d3.pointer(event);
-        const i = d3
-          .bisector((r: any) => new Date(r.date))
-          .center(data, x.invert(mx));
+        const i = this.columns
+          ? Math.min(
+              data.length - 1,
+              Math.max(0, Math.floor(mx / (xBand.step() || 1))),
+            )
+          : d3
+              .bisector((r: any) => new Date(r.date))
+              .center(data, x.invert(mx));
         const yValue = y.invert(my);
         const layer = stackedData.find(
           (s) => s[i] && yValue >= s[i][0] && yValue <= s[i][1],
@@ -578,8 +628,9 @@ export class StackedAreaChartComponent
     const share = total ? ` (${((value / total) * 100).toFixed(2)}%)` : '';
     const esc = (text) =>
       String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    // period KPIs carry the period's own name (same text as the X-Axis Legend)
     return `<div><strong>${esc(key)}</strong></div><div>${esc(
-      row?.date,
+      row?.sSprintName || row?.date,
     )}</div><div>${value}${share}</div>`;
   }
 
