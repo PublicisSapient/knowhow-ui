@@ -469,14 +469,21 @@ export class StackedAreaChartComponent
       .style('margin', '0 0 6px 0')
       .style('text-align', 'left')
       .style('font-size', '14px');
-    const table = container
-      .append('table')
-      .style('display', this.periodLegendOpen ? 'table' : 'none')
-      .style('width', '100%')
+    // same look as the legend of the line cards: bordered box, grey header, zebra rows
+    const box = container
+      .append('div')
+      .attr('class', 'period-legend-box')
+      .style('display', this.periodLegendOpen ? 'block' : 'none')
       .style('border', '1px solid #ddd')
+      .style('border-radius', '6px')
+      .style('margin-top', '10px')
+      .style('overflow-x', 'auto');
+    const table = box
+      .append('table')
+      .style('width', '100%')
       .style('border-collapse', 'collapse');
     const button = container
-      .insert('button', 'table')
+      .insert('button', '.period-legend-box')
       .text(this.periodLegendOpen ? 'Hide X-Axis Legend' : 'Show X-Axis Legend')
       .style('cursor', 'pointer')
       .style('padding', '0')
@@ -490,30 +497,44 @@ export class StackedAreaChartComponent
       .on('click', () => {
         // remembered because the chart redraws when its container resizes (legend opening)
         this.periodLegendOpen = !this.periodLegendOpen;
-        table.style('display', this.periodLegendOpen ? 'table' : 'none');
+        box.style('display', this.periodLegendOpen ? 'block' : 'none');
         button.text(
           this.periodLegendOpen ? 'Hide X-Axis Legend' : 'Show X-Axis Legend',
         );
       });
-    const head = table.append('tr');
-    ['X-Axis', 'Legend'].forEach((h) =>
+    const head = table.append('thead').append('tr');
+    ['X-Axis', 'Legend'].forEach((h, i) =>
       head
         .append('th')
         .text(h)
         .style('text-align', 'left')
-        .style('padding', '6px 10px')
-        .style('background', '#f0f0f0'),
+        .style('padding', '12px 10px')
+        .style('border-bottom', '2px solid #ccc')
+        .style('background-color', '#f0f0f0')
+        .style('color', '#222')
+        .style('font-weight', '600')
+        .style('width', i === 0 ? '10%' : null),
     );
+    const body = table.append('tbody');
     data.forEach((d, i) => {
-      const row = table.append('tr');
+      const row = body
+        .append('tr')
+        .style('background', i % 2 === 0 ? '#fff' : '#fafafa');
       row
         .append('td')
-        .text(i + 1)
-        .style('padding', '4px 10px');
+        .text(`${this.xCaption} ${i + 1}:`)
+        .style('padding', '10px 10px')
+        .style('border-bottom', '1px solid #eee')
+        .style('width', '10%')
+        .style('white-space', 'nowrap')
+        .style('color', '#333');
       row
         .append('td')
         .text(d.sSprintName || d.date)
-        .style('padding', '4px 10px');
+        .style('padding', '10px 10px')
+        .style('border-bottom', '1px solid #eee')
+        .style('word-break', 'break-word')
+        .style('color', '#666');
     });
   }
 
