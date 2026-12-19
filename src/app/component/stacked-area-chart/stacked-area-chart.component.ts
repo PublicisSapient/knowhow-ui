@@ -25,6 +25,8 @@ export class StackedAreaChartComponent
   elem;
   @Input() kpiId = '';
   @Input() activeTab?: number = 0;
+  @Input() xCaption = 'Time';
+  @Input() yCaption = 'Count';
   private instanceId = `stacked-area-${instanceCounter++}`;
 
   elemObserver = new ResizeObserver(() => {
@@ -205,7 +207,7 @@ export class StackedAreaChartComponent
       .attr('text-anchor', 'middle')
       .attr('x', width / 2)
       .attr('y', height + 40)
-      .text('Time');
+      .text(this.xCaption || 'Time');
 
     // Add Y axis label:
     svg
@@ -214,7 +216,7 @@ export class StackedAreaChartComponent
       .attr('transform', `rotate(-90)`)
       .attr('x', -height / 2)
       .attr('y', -30) // Adjust this value to move label further left/right
-      .text('Count');
+      .text(this.yCaption || 'Count');
 
     // Add Y axis
     const y = d3.scaleLinear().domain([0, yMax]).range([height, 0]);
@@ -267,7 +269,7 @@ export class StackedAreaChartComponent
       .data(stackedData)
       .join('path')
       .attr('class', function (d) {
-        return `${'myArea-' + kpiId}` + ' ' + d.key;
+        return `${'myArea-' + kpiId}` + ' series-' + keys.indexOf(d.key);
       })
       .style('fill', function (d) {
         return color(d.key);
@@ -276,6 +278,44 @@ export class StackedAreaChartComponent
 
     // Add the brushing
     areaChart.append('g').attr('class', 'brush').call(brush);
+
+    // Hover tooltip: series, value and its share of the stack at that date
+    d3.selectAll(`.${this.instanceId}-tooltip`).remove();
+    const tooltip = d3
+      .select('body')
+      .append('div')
+      .attr('class', `chart-tooltip ${this.instanceId}-tooltip`)
+      .style('position', 'absolute')
+      .style('pointer-events', 'none')
+      .style('opacity', 0)
+      .style('background', '#000')
+      .style('color', '#fff')
+      .style('padding', '8px 12px')
+      .style('border-radius', '4px')
+      .style('font-size', '13px')
+      .style('z-index', '1000');
+    areaChart
+      .select('.brush')
+      .on('mousemove.tip', (event) => {
+        const [mx, my] = d3.pointer(event);
+        const i = d3
+          .bisector((r: any) => new Date(r.date))
+          .center(data, x.invert(mx));
+        const yValue = y.invert(my);
+        const layer = stackedData.find(
+          (s) => s[i] && yValue >= s[i][0] && yValue <= s[i][1],
+        );
+        if (!layer) {
+          tooltip.style('opacity', 0);
+          return;
+        }
+        tooltip
+          .html(this.getTooltipHtml(data[i], layer.key, keys))
+          .style('left', event.pageX + 12 + 'px')
+          .style('top', event.pageY - 12 + 'px')
+          .style('opacity', 1);
+      })
+      .on('mouseleave.tip', () => tooltip.style('opacity', 0));
 
     let idleTimeout;
     function idled() {
@@ -315,7 +355,10 @@ export class StackedAreaChartComponent
       // reduce opacity of all groups
       d3.selectAll('.myArea-' + kpiId).style('opacity', 0.1);
       // expect the one that is hovered
-      d3.select('.' + d).style('opacity', 1);
+      d3.select('.myArea-' + kpiId + '.series-' + keys.indexOf(d)).style(
+        'opacity',
+        1,
+      );
     };
 
     // And when it is not hovered anymore
@@ -382,7 +425,20 @@ export class StackedAreaChartComponent
     //   .on("mouseleave", noHighlight)
   }
 
+  /** Tooltip text: series name, date, its value and its percentage of the stack */
+  getTooltipHtml(row: any, key: string, keys: string[]): string {
+    const value = Number(row?.[key]) || 0;
+    const total = keys.reduce((sum, k) => sum + (Number(row?.[k]) || 0), 0);
+    const share = total ? ` (${((value / total) * 100).toFixed(2)}%)` : '';
+    const esc = (text) =>
+      String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    return `<div><strong>${esc(key)}</strong></div><div>${esc(
+      row?.date,
+    )}</div><div>${value}${share}</div>`;
+  }
+
   ngOnDestroy() {
+    d3.selectAll(`.${this.instanceId}-tooltip`).remove();
     if (this.elem) {
       d3.select(this.elem).select('svg').remove();
       this.elemObserver.unobserve(this.elem);

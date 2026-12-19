@@ -225,9 +225,17 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
   filterByTimeOptions: any[] = [];
   selectedFilterByTimeOption: any = null;
 
-  // Line-chart KPIs whose backend returns one group per time granularity
-  // ({ filter: 'Sprint' | 'Weekly', value: [...] }) and need a Sprint/Weekly dropdown.
-  readonly timeFilterKpis: string[] = ['kpi225', 'kpi228'];
+  // KPIs whose backend returns one group per time granularity
+  // ({ filter: 'Sprint' | 'Weekly' | 'Bi-Weekly' | 'Monthly', value: [...] }) and need a
+  // time-filter dropdown. kpi229-kpi232 are the Slingshot Workflow KPIs.
+  readonly timeFilterKpis: string[] = [
+    'kpi225',
+    'kpi228',
+    'kpi229',
+    'kpi230',
+    'kpi231',
+    'kpi232',
+  ];
   kpiTimeFilterOptions: { [kpiId: string]: any[] } = {};
   kpiTimeFilterSelected: { [kpiId: string]: any } = {};
 
@@ -6765,7 +6773,13 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
 
   getKpiTimeFilterXCaption(kpiId: string, defaultCaption: string): string {
     const selected = this.kpiTimeFilterSelected[kpiId]?.value;
-    return selected === 'Weekly' ? 'Weeks' : defaultCaption;
+    if (selected === 'Weekly') {
+      return 'Weeks';
+    }
+    if (selected === 'Bi-Weekly') {
+      return 'Bi-Weeks';
+    }
+    return selected === 'Monthly' ? 'Months' : defaultCaption;
   }
 
   onSelectFilterTimeOption(selectedOption) {

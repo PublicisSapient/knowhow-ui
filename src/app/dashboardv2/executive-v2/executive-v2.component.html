@@ -641,6 +641,12 @@
                                   <ng-container
                                     *ngSwitchCase="'grouped_column_plus_line'">
                                     <ng-container *ngIf="checkIfZeroData(kpi)">
+                                      <ng-container
+                                        *ngTemplateOutlet="
+                                          kpiTimeFilterDropdown;
+                                          context: { $implicit: kpi }
+                                        ">
+                                      </ng-container>
                                       <!-- kpi205-specific: Aggregated/Average dropdown for Flow Efficiency.
                                            Aggregated shows bar chart only; Average shows line chart only. -->
                                       @if (kpi.kpiId === 'kpi205') {
@@ -711,6 +717,11 @@
                                         [xCaption]="
                                           kpi.kpiId === 'kpi205'
                                             ? kpi205XCaption
+                                            : timeFilterKpis.includes(kpi.kpiId)
+                                            ? getKpiTimeFilterXCaption(
+                                                kpi.kpiId,
+                                                kpi?.kpiDetail?.xaxisLabel
+                                              )
                                             : this.filterApplyData?.selectedMap?.[
                                                 'date'
                                               ] &&
@@ -1118,6 +1129,12 @@
 
                                   <ng-container *ngSwitchCase="'stacked-area'">
                                     <ng-container *ngIf="checkIfZeroData(kpi)">
+                                      <ng-container
+                                        *ngTemplateOutlet="
+                                          kpiTimeFilterDropdown;
+                                          context: { $implicit: kpi }
+                                        ">
+                                      </ng-container>
                                       @if (kpi.kpiId === 'kpi206') {
                                       <div
                                         class="p-d-flex p-jc-start kpi-select-button-container"
@@ -1143,6 +1160,19 @@
                                       <div class="stacked-area-chart">
                                         <app-stacked-area-chart
                                           [kpiId]="kpi?.kpiId"
+                                          [xCaption]="
+                                            timeFilterKpis.includes(kpi.kpiId)
+                                              ? getKpiTimeFilterXCaption(
+                                                  kpi.kpiId,
+                                                  kpi?.kpiDetail?.xaxisLabel ||
+                                                    'Time'
+                                                )
+                                              : kpi?.kpiDetail?.xaxisLabel ||
+                                                'Time'
+                                          "
+                                          [yCaption]="
+                                            kpi?.kpiDetail?.yaxisLabel || 'Count'
+                                          "
                                           [data]="
                                             kpiChartData[kpi?.kpiId]
                                           "></app-stacked-area-chart>
@@ -1641,6 +1671,21 @@
                       </div>
                     </div>
                   </ng-template>
+                  <ng-template #kpiTimeFilterDropdown let-kpi>
+                    @if (timeFilterKpis.includes(kpi.kpiId) &&
+                    kpiTimeFilterOptions[kpi.kpiId]?.length > 1) {
+                    <div class="p-d-flex p-jc-start kpi-select-button-container">
+                      <p-dropdown
+                        [options]="kpiTimeFilterOptions[kpi.kpiId]"
+                        [ngModel]="kpiTimeFilterSelected[kpi.kpiId]"
+                        optionLabel="name"
+                        (onChange)="onSelectKpiTimeFilter(kpi.kpiId, $event.value)"
+                        placeholder="Select Time Filter"
+                        [style]="{ width: '200px' }" />
+                    </div>
+                    }
+                  </ng-template>
+
                   <ng-template #partialData let-data>
                     <div
                       class="min-ht"

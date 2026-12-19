@@ -44,6 +44,67 @@ describe('StackedAreaChartComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should keep Time and Count as the default axis captions', () => {
+    expect(component.xCaption).toBe('Time');
+    expect(component.yCaption).toBe('Count');
+  });
+
+  it('should draw the axis captions passed in by the KPI', fakeAsync(() => {
+    component.ngAfterViewInit();
+    tick();
+    component.xCaption = 'Weeks';
+    component.yCaption = 'Cost (USD)';
+
+    component.draw();
+
+    const labels = d3
+      .select(component.elem)
+      .selectAll('svg text')
+      .nodes()
+      .map((node: any) => node.textContent);
+    expect(labels).toContain('Weeks');
+    expect(labels).toContain('Cost (USD)');
+  }));
+
+  it('should show value and percentage share in the tooltip, with the name escaped', () => {
+    const row = { date: '2026-12-14', 'gpt-5.4-mini': 30, 'gpt-5': 10 };
+
+    const html = component.getTooltipHtml(row, 'gpt-5.4-mini', [
+      'gpt-5.4-mini',
+      'gpt-5',
+    ]);
+
+    expect(html).toContain('gpt-5.4-mini');
+    expect(html).toContain('30 (75.00%)');
+    expect(component.getTooltipHtml(row, '<b>x</b>', [])).not.toContain('<b>');
+  });
+
+  it('should highlight a series whose name has spaces and dots without error', fakeAsync(() => {
+    component.ngAfterViewInit();
+    tick();
+    component.data = [
+      {
+        date: '2026-12-14',
+        value: { 'KnowHOW Demo - Notes': 5, 'gpt-5.4': 3 },
+      },
+      {
+        date: '2026-12-21',
+        value: { 'KnowHOW Demo - Notes': 7, 'gpt-5.4': 2 },
+      },
+    ];
+
+    component.draw();
+
+    const areas = d3.select(component.elem).selectAll('path[class*="series-"]');
+    expect(areas.size()).toBe(2);
+    expect(() =>
+      d3
+        .select(component.elem)
+        .selectAll('#legend-container .legend_item')
+        .dispatch('mouseover'),
+    ).not.toThrow();
+  }));
+
   it('should initialize instanceId uniquely', () => {
     const anotherFixture = TestBed.createComponent(StackedAreaChartComponent);
     const anotherComponent = anotherFixture.componentInstance;

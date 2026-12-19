@@ -3639,6 +3639,24 @@ describe('ExecutiveV2Component', () => {
     expect(postJenkinsSpy).toHaveBeenCalled();
   });
 
+  it('should offer the time filter to the Slingshot Workflow KPIs', () => {
+    ['kpi229', 'kpi230', 'kpi231', 'kpi232'].forEach((kpiId) =>
+      expect(component.timeFilterKpis).toContain(kpiId),
+    );
+  });
+
+  it('should caption the x axis by the selected time filter', () => {
+    const caption = (filter) => {
+      component.kpiTimeFilterSelected['kpi229'] = { value: filter };
+      return component.getKpiTimeFilterXCaption('kpi229', 'Sprints');
+    };
+
+    expect(caption('Weekly')).toBe('Weeks');
+    expect(caption('Bi-Weekly')).toBe('Bi-Weeks');
+    expect(caption('Monthly')).toBe('Months');
+    expect(caption('Sprint')).toBe('Sprints');
+  });
+
   it('should make post call when kpi available for Zypher for Scrum', () => {
     const kpiListZypher = [
       {
