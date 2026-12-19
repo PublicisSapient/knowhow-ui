@@ -2383,7 +2383,8 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
     if (this.colorObj && Object.keys(this.colorObj)?.length > 0) {
       if (
         this.getChartType(kpiId) !== 'progressbar' &&
-        this.getChartType(kpiId) !== 'card'
+        this.getChartType(kpiId) !== 'card' &&
+        this.getChartType(kpiId) !== 'stacked-area'
       ) {
         this.kpiChartData[kpiId] = this.generateColorObj(
           kpiId,
