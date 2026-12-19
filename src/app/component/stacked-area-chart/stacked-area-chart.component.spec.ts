@@ -53,7 +53,7 @@ describe('StackedAreaChartComponent', () => {
     component.ngAfterViewInit();
     tick();
     component.xCaption = 'Weeks';
-    component.yCaption = 'Cost (USD)';
+    component.yCaption = 'Cost';
 
     component.draw();
 
@@ -63,7 +63,7 @@ describe('StackedAreaChartComponent', () => {
       .nodes()
       .map((node: any) => node.textContent);
     expect(labels).toContain('Weeks');
-    expect(labels).toContain('Cost (USD)');
+    expect(labels).toContain('Cost');
   }));
 
   it('should show value and percentage share in the tooltip, with the name escaped', () => {

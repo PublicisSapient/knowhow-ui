@@ -28,6 +28,7 @@ export class StackedAreaChartComponent
   @Input() xCaption = 'Time';
   @Input() yCaption = 'Count';
   @Input() indexAxis = false;
+  @Input() thresholdValue: any;
   periodLegendOpen = false;
   private instanceId = `stacked-area-${instanceCounter++}`;
 
@@ -47,7 +48,10 @@ export class StackedAreaChartComponent
   ngOnChanges(changes: SimpleChanges) {
     // only run when property "data" changed
     if (Object.keys(changes)?.length > 0) {
-      if (changes['data'] && this.chartContainer) {
+      if (
+        (changes['data'] || changes['thresholdValue']) &&
+        this.chartContainer
+      ) {
         this.elem = this.chartContainer.nativeElement;
         setTimeout(() => {
           this.draw();
@@ -123,6 +127,11 @@ export class StackedAreaChartComponent
         niceNormalized = 10.0;
       }
       yMax = niceNormalized * magnitude;
+    }
+    // keep the target line inside the plot
+    const threshold = Number(this.thresholdValue);
+    if (threshold > yMax) {
+      yMax = threshold * 1.1;
     }
 
     /**adding missing issues with value of 0 */
@@ -340,6 +349,30 @@ export class StackedAreaChartComponent
       })
       .on('mouseleave.tip', () => tooltip.style('opacity', 0));
 
+    // target line, drawn like the line cards' threshold (dashed, value at the right end)
+    if (threshold > 0) {
+      svg
+        .append('line')
+        .attr('x1', 0)
+        .attr('x2', width)
+        .attr('y1', y(threshold))
+        .attr('y2', y(threshold))
+        .style('stroke', '#333333')
+        .style('stroke-dasharray', '4,4')
+        .style('pointer-events', 'none')
+        .attr('class', 'thresholdline');
+      svg
+        .append('text')
+        .attr('x', width - 4)
+        .attr('y', y(threshold) - 4)
+        .attr('text-anchor', 'end')
+        .style('font-size', '12px')
+        .style('font-weight', '600')
+        .style('pointer-events', 'none')
+        .text(threshold)
+        .attr('class', 'thresholdlinetext');
+    }
+
     let idleTimeout;
     function idled() {
       idleTimeout = null;
@@ -466,7 +499,7 @@ export class StackedAreaChartComponent
       .select(this.elem)
       .append('div')
       .attr('class', 'period-legend-container')
-      .style('margin', '0 0 6px 0')
+      .style('margin', '0 0 10px 0')
       .style('text-align', 'left')
       .style('font-size', '14px');
     // same look as the legend of the line cards: bordered box, grey header, zebra rows
