@@ -3267,6 +3267,10 @@ export class JiraConfigComponent implements OnInit {
             this.configuredTools = this.configuredTools.filter(
               (configuredTool) => configuredTool.id !== tool.id,
             );
+            // keep the backup list in step, or the next add brings the deleted tool back
+            this.originalConfigTools = this.originalConfigTools.filter(
+              (configuredTool) => configuredTool.id !== tool.id,
+            );
             this.messenger.add({
               severity: 'success',
               summary: response['message'] || 'Tool deleted successfully',
@@ -3275,6 +3279,8 @@ export class JiraConfigComponent implements OnInit {
             this.isConfigureTool = false;
             this.toolForm.reset();
             this.selectedConnection = {};
+            // the connection is cleared, so the next add starts from Step 1 again
+            this.activeIndex = 0;
           } else {
             this.messenger.add({
               severity: 'error',

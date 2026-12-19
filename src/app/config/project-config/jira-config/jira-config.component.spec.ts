@@ -589,6 +589,25 @@ describe('JiraConfigComponent', () => {
     expect(component.configuredTools).not.toContain(tool);
   }));
 
+  it('should drop a deleted tool from the backup list and go back to step 1', fakeAsync(() => {
+    const deleted: any = { id: 'tool-1', basicProjectConfigId: 'project-1' };
+    const kept: any = { id: 'tool-2', basicProjectConfigId: 'project-1' };
+    component.configuredTools = [deleted, kept];
+    component.originalConfigTools = [deleted, kept];
+    component.activeIndex = 1;
+    component.toolForm = new UntypedFormGroup({});
+    spyOn(httpService, 'deleteProjectToolConfig').and.returnValue(
+      of({ message: 'Tool deleted successfully', success: true }),
+    );
+
+    component.deleteTool(deleted);
+    tick();
+
+    expect(component.configuredTools).toEqual([kept]);
+    expect(component.originalConfigTools).toEqual([kept]);
+    expect(component.activeIndex).toBe(0);
+  }));
+
   it('should Edit tool', fakeAsync(() => {
     component.urlParam = 'Sonar';
     component.initializeFields(component.urlParam);
