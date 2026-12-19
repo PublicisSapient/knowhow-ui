@@ -196,10 +196,23 @@ export class StackedAreaChartComponent
         }),
       )
       .range([0, width]);
+    // Tick at the period starts present in the data (e.g. "14 Dec"), thinned so labels never overlap
+    const formatTick = d3.utcFormat('%d %b');
+    const buildAxis = () => {
+      const [from, to] = x.domain();
+      const inView = data
+        .map((d) => new Date(d.date))
+        .filter((d) => d >= from && d <= to);
+      const step = Math.max(1, Math.ceil((inView.length * 50) / (width || 1)));
+      return d3
+        .axisBottom(x)
+        .tickValues(inView.filter((_, i) => i % step === 0))
+        .tickFormat(formatTick);
+    };
     const xAxis = svg
       .append('g')
       .attr('transform', `translate(0, ${height})`)
-      .call(d3.axisBottom(x).ticks(5));
+      .call(buildAxis());
 
     // Add X axis label:
     svg
@@ -342,7 +355,7 @@ export class StackedAreaChartComponent
       }
 
       // Update axis and area position
-      xAxis.transition().duration(1000).call(d3.axisBottom(x).ticks(5));
+      xAxis.transition().duration(1000).call(buildAxis());
       areaChart.selectAll('path').transition().duration(1000).attr('d', area);
     }
 
@@ -374,7 +387,7 @@ export class StackedAreaChartComponent
     const foreignObject = svg
       .append('foreignObject')
       .attr('width', width)
-      .attr('height', 40)
+      .attr('height', 90)
       .style('overflow-y', 'auto')
       .attr('transform', `translate(0,${height + 60})`)
       .append('xhtml:div')
