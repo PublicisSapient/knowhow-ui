@@ -28,6 +28,7 @@ export class StackedAreaChartComponent
   @Input() xCaption = 'Time';
   @Input() yCaption = 'Count';
   @Input() indexAxis = false;
+  periodLegendOpen = false;
   private instanceId = `stacked-area-${instanceCounter++}`;
 
   elemObserver = new ResizeObserver(() => {
@@ -470,13 +471,13 @@ export class StackedAreaChartComponent
       .style('font-size', '14px');
     const table = container
       .append('table')
-      .style('display', 'none')
+      .style('display', this.periodLegendOpen ? 'table' : 'none')
       .style('width', '100%')
       .style('border', '1px solid #ddd')
       .style('border-collapse', 'collapse');
     const button = container
       .insert('button', 'table')
-      .text('Show X-Axis Legend')
+      .text(this.periodLegendOpen ? 'Hide X-Axis Legend' : 'Show X-Axis Legend')
       .style('cursor', 'pointer')
       .style('padding', '0')
       .style('display', 'block')
@@ -487,9 +488,12 @@ export class StackedAreaChartComponent
       .style('text-decoration', 'underline')
       .style('text-underline-offset', '5px')
       .on('click', () => {
-        const hidden = table.style('display') === 'none';
-        table.style('display', hidden ? 'table' : 'none');
-        button.text(hidden ? 'Hide X-Axis Legend' : 'Show X-Axis Legend');
+        // remembered because the chart redraws when its container resizes (legend opening)
+        this.periodLegendOpen = !this.periodLegendOpen;
+        table.style('display', this.periodLegendOpen ? 'table' : 'none');
+        button.text(
+          this.periodLegendOpen ? 'Hide X-Axis Legend' : 'Show X-Axis Legend',
+        );
       });
     const head = table.append('tr');
     ['X-Axis', 'Legend'].forEach((h) =>
