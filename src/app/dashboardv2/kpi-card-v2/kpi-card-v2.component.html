@@ -238,7 +238,9 @@
 
     <div
       [ngSwitch]="kpiData?.kpiDetail?.kpiFilter?.toLowerCase()"
-      *ngIf="kpiData?.kpiDetail?.chartType !== 'stacked-area'"
+      *ngIf="
+        kpiData?.kpiDetail?.chartType !== 'stacked-area' && !isPeriodChart()
+      "
       [ngClass]="{
         hidden:
           selectedTab?.toLowerCase() === 'developer' ||

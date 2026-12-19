@@ -370,7 +370,8 @@ export class KpiCardV2Component implements OnInit, OnChanges {
           this.kpiData?.kpiId === 'kpi207' ||
           this.kpiData?.kpiId === 'kpi208' ||
           this.kpiData?.kpiId === 'kpi211' ||
-          this.kpiData?.kpiDetail?.chartType === 'stacked-area',
+          this.kpiData?.kpiDetail?.chartType === 'stacked-area' ||
+          this.isPeriodChart(),
       },
       {
         label: 'Explore',
@@ -938,6 +939,19 @@ export class KpiCardV2Component implements OnInit, OnChanges {
    * @param data - The status code to check (e.g., '200', '201').
    * @returns - Returns true if data is present, otherwise false.
    */
+  /**
+   * A stacked area or stacked column KPI whose data comes as one group per period
+   * (chart type plus a dropdown filter in kpi_master): its period filter is drawn by the
+   * dashboard, not by the generic KPI filter of this card.
+   */
+  isPeriodChart(): boolean {
+    const detail = this.kpiData?.kpiDetail;
+    return (
+      ['stacked-area', 'stackedColumn'].includes(detail?.chartType) &&
+      detail?.kpiFilter?.toLowerCase() === 'dropdown'
+    );
+  }
+
   checkIfDataPresent(data) {
     if (
       (data === '200' || data === '201' || data === '203') &&
@@ -945,7 +959,8 @@ export class KpiCardV2Component implements OnInit, OnChanges {
         this.kpiData?.kpiId === 'kpi146' ||
         this.kpiData?.kpiId === 'kpi206' ||
         this.kpiData?.kpiId === 'kpi207' ||
-        this.kpiData?.kpiDetail?.chartType === 'stacked-area')
+        this.kpiData?.kpiDetail?.chartType === 'stacked-area' ||
+        this.isPeriodChart())
     ) {
       if (this.trendValueList?.length) {
         return true;

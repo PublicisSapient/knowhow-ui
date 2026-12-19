@@ -237,15 +237,27 @@
                                 <ng-container *ngIf="!(showChart === 'table')">
                                   <ng-container *ngSwitchCase="'stackedColumn'">
                                     <ng-container *ngIf="checkIfZeroData(kpi)">
+                                      <ng-container
+                                        *ngTemplateOutlet="
+                                          kpiTimeFilterDropdown;
+                                          context: { $implicit: kpi }
+                                        ">
+                                      </ng-container>
                                       <app-groupstackchartv2
                                         [legendType]="'normal'"
                                         [xCaption]="
-                                          this.filterApplyData?.selectedMap?.[
-                                            'date'
-                                          ] &&
-                                          this.filterApplyData?.selectedMap?.[
-                                            'date'
-                                          ][0]
+                                          isPeriodStackedKpi(kpi.kpiId)
+                                            ? getKpiTimeFilterXCaption(
+                                                kpi.kpiId,
+                                                kpi?.kpiDetail?.xaxisLabel ||
+                                                  'Time'
+                                              )
+                                            : this.filterApplyData?.selectedMap?.[
+                                                'date'
+                                              ] &&
+                                              this.filterApplyData?.selectedMap?.[
+                                                'date'
+                                              ][0]
                                             ? this.filterApplyData?.selectedMap?.[
                                                 'date'
                                               ][0]
@@ -305,7 +317,7 @@
 
                                   <ng-container *ngSwitchCase="'line'">
                                     <ng-container *ngIf="checkIfZeroData(kpi)">
-                                      @if (timeFilterKpis.includes(kpi.kpiId) &&
+                                      @if (isTimeFilterKpi(kpi.kpiId) &&
                                       kpiTimeFilterOptions[kpi.kpiId]?.length >
                                       1) {
                                       <div
@@ -406,7 +418,7 @@
                                                     ifKpiExist('kpi204')
                                                   ]?.labelXAxis
                                                 : ''
-                                              : timeFilterKpis.includes(kpi.kpiId)
+                                              : isTimeFilterKpi(kpi.kpiId)
                                               ? getKpiTimeFilterXCaption(
                                                   kpi.kpiId,
                                                   kpi?.kpiDetail?.xaxisLabel
@@ -1150,10 +1162,13 @@
                                         <app-stacked-area-chart
                                           [kpiId]="kpi?.kpiId"
                                           [indexAxis]="
-                                            timeFilterKpis.includes(kpi.kpiId)
+                                            isPeriodStackedKpi(kpi.kpiId)
+                                          "
+                                          [thresholdValue]="
+                                            kpiThresholdObj[kpi?.kpiId]
                                           "
                                           [xCaption]="
-                                            timeFilterKpis.includes(kpi.kpiId)
+                                            isTimeFilterKpi(kpi.kpiId)
                                               ? getKpiTimeFilterXCaption(
                                                   kpi.kpiId,
                                                   kpi?.kpiDetail?.xaxisLabel ||
@@ -1665,10 +1680,11 @@
                     </div>
                   </ng-template>
                   <ng-template #kpiTimeFilterDropdown let-kpi>
-                    @if (timeFilterKpis.includes(kpi.kpiId) &&
+                    @if (isTimeFilterKpi(kpi.kpiId) &&
                     kpiTimeFilterOptions[kpi.kpiId]?.length > 1) {
                     <div
-                      class="p-d-flex p-jc-start kpi-select-button-container">
+                      class="p-d-flex p-jc-start kpi-select-button-container"
+                      [class.period-filter-row]="isPeriodStackedKpi(kpi.kpiId)">
                       <p-dropdown
                         [options]="kpiTimeFilterOptions[kpi.kpiId]"
                         [ngModel]="kpiTimeFilterSelected[kpi.kpiId]"

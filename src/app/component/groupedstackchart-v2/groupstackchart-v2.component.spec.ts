@@ -64,6 +64,48 @@ describe('GroupstackchartComponentv2', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should read the period items of a Slingshot Workflow KPI: one group per period, one part per workflow', () => {
+    // the shape the Workflow period KPIs return: a period with its total and one part per workflow
+    component.data = [
+      {
+        sSprintName: '07-Dec-2026 to 13-Dec-2026',
+        data: '0',
+        value: [
+          { subFilter: 'Workflow A', value: 0 },
+          { subFilter: 'Workflow B', value: 0 },
+        ],
+      },
+      {
+        sSprintName: '14-Dec-2026 to 20-Dec-2026',
+        data: '5',
+        value: [
+          { subFilter: 'Workflow A', value: 2 },
+          { subFilter: 'Workflow B', value: 3 },
+        ],
+      },
+    ];
+
+    const transformed = (component as any).transformData(component.data);
+    // the chart adds helper drillDown_* entries next to every part and ignores them in legend and tooltip
+    const formatted = (component as any)
+      .formatData(transformed)
+      .filter((d) => !d.type.startsWith('drillDown'));
+
+    // one bar part per period and workflow, grouped by the period label
+    expect(formatted.length).toBe(4);
+    expect(formatted.map((d) => d.group)).toEqual([
+      '07-Dec-2026 to 13-Dec-2026',
+      '07-Dec-2026 to 13-Dec-2026',
+      '14-Dec-2026 to 20-Dec-2026',
+      '14-Dec-2026 to 20-Dec-2026',
+    ]);
+    expect(formatted[2].type).toBe('Workflow A');
+    expect(formatted[2].value).toBe(2);
+    expect(formatted[3].type).toBe('Workflow B');
+    expect(formatted[3].value).toBe(3);
+    // the chart scale follows the period total
+    expect((component as any).maxYValue).toBeGreaterThanOrEqual(5);
+  });
   describe('renderSprintsLegend', () => {
     it('should render legend with correct structure', () => {
       const mockElem = document.createElement('div');

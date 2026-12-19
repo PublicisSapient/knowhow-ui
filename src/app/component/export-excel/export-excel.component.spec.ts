@@ -178,6 +178,36 @@ describe('ExportExcelComponent - Frozen Column Changes', () => {
       expect(component['makeWeekColumnOnFirstOrder']).toHaveBeenCalled();
     });
 
+    it('should show plain rows of a stacked-area KPI as a normal table (no Count map)', () => {
+      component.modalDetails['kpiId'] = 'kpi232';
+      spyOn<any>(component, 'dataTransformForStackedAreaChart');
+      excelServiceMock.generateExcelModalData.and.returnValue({
+        headerNames: [],
+        excelData: [],
+      });
+      spyOn<any>(component, 'generateAddRemoveData');
+      spyOn<any>(component, 'formatDate');
+      spyOn<any>(component, 'generateColumnFilterData');
+      const columns = [
+        { columnName: 'Days/Weeks', isDefault: true, isShown: true, order: 1 },
+        { columnName: 'Model', isDefault: true, isShown: true, order: 2 },
+      ];
+      const rows = [
+        { 'Days/Weeks': '14-Dec-2026 to 20-Dec-2026', Model: 'gpt-a' },
+      ];
+
+      component.dataTransformatin(
+        columns,
+        rows,
+        'stacked-area',
+        'LLM Model Mix',
+      );
+
+      expect(
+        component['dataTransformForStackedAreaChart'],
+      ).not.toHaveBeenCalled();
+      expect(excelServiceMock.generateExcelModalData).toHaveBeenCalled();
+    });
     it('should set frozen column to "issue id" for non-kpi205 in dataTransformatin', () => {
       const kpiName = 'Test KPI 202';
       component.modalDetails['kpiId'] = 'kpi202';

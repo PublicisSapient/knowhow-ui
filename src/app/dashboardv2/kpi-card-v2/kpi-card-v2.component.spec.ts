@@ -2991,4 +2991,23 @@ describe('KpiCardV2Component', () => {
       expect(emitSpy).toHaveBeenCalledWith(true);
     });
   });
+  it('should treat stacked charts with a dropdown filter as period charts', () => {
+    component.kpiData = {
+      kpiDetail: { chartType: 'stackedColumn', kpiFilter: 'dropDown' },
+    };
+    expect(component.isPeriodChart()).toBeTrue();
+    component.kpiData = {
+      kpiDetail: { chartType: 'stacked-area', kpiFilter: 'dropDown' },
+    };
+    expect(component.isPeriodChart()).toBeTrue();
+    // an existing stacked column with a radio button filter and a line with a dropdown are not
+    component.kpiData = {
+      kpiDetail: { chartType: 'stackedColumn', kpiFilter: 'radioButton' },
+    };
+    expect(component.isPeriodChart()).toBeFalse();
+    component.kpiData = {
+      kpiDetail: { chartType: 'line', kpiFilter: 'dropDown' },
+    };
+    expect(component.isPeriodChart()).toBeFalse();
+  });
 });

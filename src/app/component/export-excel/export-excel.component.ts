@@ -236,7 +236,12 @@ export class ExportExcelComponent implements OnInit {
     }
     this.tableColumns = rawColumConfig;
 
-    if (chartType == 'stacked-area') {
+    // the Flow Load / Distribution export keeps its counts in a Count map; rows without it (e.g. the
+    // Workflow KPIs) are plain table rows
+    const hasCountMap = rawExcelData?.some(
+      (row) => row && typeof row['Count'] === 'object' && row['Count'] !== null,
+    );
+    if (chartType == 'stacked-area' && hasCountMap) {
       const re = {};
 
       re['excelData'] = rawExcelData;

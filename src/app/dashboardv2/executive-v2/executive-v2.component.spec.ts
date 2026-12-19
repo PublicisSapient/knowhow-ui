@@ -3639,16 +3639,107 @@ describe('ExecutiveV2Component', () => {
     expect(postJenkinsSpy).toHaveBeenCalled();
   });
 
-  it('should offer the time filter to the stacked-area Workflow KPIs only', () => {
-    ['kpi230', 'kpi231', 'kpi232'].forEach((kpiId) =>
-      expect(component.timeFilterKpis).toContain(kpiId),
-    );
-    // kpi229 (Workflow Runs) and kpi233 (Workflow Success Rate) are line charts and use
-    // the generic KPI filter dropdown, so they must not get a second one
-    expect(component.timeFilterKpis).not.toContain('kpi229');
-    expect(component.timeFilterKpis).not.toContain('kpi233');
+  it('should offer the period filter only to stacked-area KPIs with a dropdown filter', () => {
+    component.updatedConfigGlobalData = [
+      // period stacked KPI (e.g. Tokens per Run): chart type + dropdown filter in kpi_master
+      {
+        kpiId: 'kpi230',
+        kpiDetail: { chartType: 'stacked-area', kpiFilter: 'dropDown' },
+      },
+      {
+        kpiId: 'kpi234',
+        kpiDetail: { chartType: 'stackedColumn', kpiFilter: 'dropDown' },
+      },
+      {
+        kpiId: 'kpi142',
+        kpiDetail: { chartType: 'stackedColumn', kpiFilter: 'radioButton' },
+      },
+      // stacked-area without a filter (e.g. Flow Load) keeps its own behaviour
+      { kpiId: 'kpi206', kpiDetail: { chartType: 'stacked-area' } },
+      // line KPIs use the generic KPI filter dropdown, so they must not get a second one
+      {
+        kpiId: 'kpi229',
+        kpiDetail: { chartType: 'line', kpiFilter: 'dropDown' },
+      },
+    ] as any;
+
+    expect(component.isPeriodStackedKpi('kpi230')).toBeTrue();
+    expect(component.isPeriodStackedKpi('kpi234')).toBeTrue();
+    // existing stacked columns use a radio button filter and keep their own behaviour
+    expect(component.isPeriodStackedKpi('kpi142')).toBeFalse();
+    expect(component.isPeriodStackedKpi('kpi206')).toBeFalse();
+    expect(component.isPeriodStackedKpi('kpi229')).toBeFalse();
+    expect(component.isTimeFilterKpi('kpi230')).toBeTrue();
+    expect(component.isTimeFilterKpi('kpi225')).toBeTrue();
+    expect(component.isTimeFilterKpi('kpi229')).toBeFalse();
   });
 
+  it('should keep the period points of a stacked-area KPI when its period filter changes', () => {
+    spyOn(component, 'ifKpiExist').and.returnValue(0);
+    spyOn(component, 'getChartType').and.returnValue('stacked-area');
+    spyOn(component, 'createTrendsData');
+    const colour = spyOn(component, 'generateColorObj');
+    component.colorObj = {
+      p1: { nodeName: 'P', color: '#000', nodeId: 'p1' },
+    } as any;
+    component.allKpiArray = [
+      {
+        kpiId: 'kpi234',
+        trendValueList: [
+          {
+            filter: 'Weekly',
+            value: [{ date: '2026-12-07', value: { A: 2 } }],
+          },
+          {
+            filter: 'Monthly',
+            value: [{ date: '2026-12-01', value: { A: 5 } }],
+          },
+        ],
+      },
+    ] as any;
+
+    component.onSelectKpiTimeFilter('kpi234', {
+      name: 'Monthly',
+      value: 'Monthly',
+    });
+
+    // the colour mapping would flatten the {date, value} points, so it must not run
+    expect(colour).not.toHaveBeenCalled();
+    expect(component.kpiChartData['kpi234']).toEqual([
+      { date: '2026-12-01', value: { A: 5 } },
+    ]);
+  });
+  it('should total the parts of a stacked-column period for the card footer', () => {
+    spyOn(component, 'isPeriodStackedKpi').and.returnValue(true);
+    spyOn(component, 'getTableData');
+    component.updatedConfigGlobalData = [
+      { kpiId: 'kpi234', kpiDetail: { kpiUnit: 'Runs' } },
+    ] as any;
+    component.colorObj = {
+      p1: { nodeName: 'P', nodeDisplayName: 'P', nodeId: 'p1', color: '#000' },
+    } as any;
+    component.kpiChartData['kpi234'] = [
+      {
+        sSprintName: 'w1',
+        value: [
+          { subFilter: 'A', value: 1 },
+          { subFilter: 'B', value: 2 },
+        ],
+      },
+      {
+        sSprintName: 'w2',
+        value: [
+          { subFilter: 'A', value: 4 },
+          { subFilter: 'B', value: 3 },
+        ],
+      },
+    ];
+
+    component.createTrendsData('kpi234');
+
+    expect(component.kpiTrendsObj['kpi234'][0].value).toBe('7 Runs');
+    expect(component.kpiTrendsObj['kpi234'][0].hierarchyName).toBe('P');
+  });
   it('should treat stacked-area points as data, even when every series is zero', () => {
     const kpi = { kpiId: 'kpi231', kpiDetail: { chartType: 'stacked-area' } };
     component.kpiStatusCodeArr['kpi231'] = '200';

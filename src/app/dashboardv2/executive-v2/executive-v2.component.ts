@@ -227,17 +227,43 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
 
   // KPIs whose backend returns one group per time granularity
   // ({ filter: 'Sprint' | 'Weekly' | 'Bi-Weekly' | 'Monthly', value: [...] }) and need a
-  // time-filter dropdown. kpi230-kpi232 are stacked-area Slingshot Workflow KPIs: the generic
-  // KPI filter dropdown is not shown for stacked-area charts, so they use this one.
-  readonly timeFilterKpis: string[] = [
-    'kpi225',
-    'kpi228',
-    'kpi230',
-    'kpi231',
-    'kpi232',
-  ];
+  // time-filter dropdown. Stacked-area KPIs that return period groups are detected from their
+  // kpi_master config instead (see isPeriodStackedKpi).
+  readonly timeFilterKpis: string[] = ['kpi225', 'kpi228'];
   kpiTimeFilterOptions: { [kpiId: string]: any[] } = {};
   kpiTimeFilterSelected: { [kpiId: string]: any } = {};
+
+  /**
+   * A stacked-area KPI whose data comes as one group per period (Weekly / Bi-Weekly / Monthly):
+   * kpi_master marks it with chartType stacked-area and a dropdown filter. It gets the time
+   * filter, numbered period axis, X-axis legend and trend footer like the line cards.
+   */
+  isPeriodStackedKpi(kpiId: string): boolean {
+    const detail = this.updatedConfigGlobalData?.find(
+      (kpi) => kpi.kpiId === kpiId,
+    )?.kpiDetail;
+    return (
+      this.periodChartTypes.includes(detail?.chartType) &&
+      detail?.kpiFilter?.toLowerCase() === 'dropdown'
+    );
+  }
+
+  /** Chart types of the period KPIs; their points are {date | sSprintName, value} items, not per-project series. */
+  readonly periodChartTypes: string[] = ['stacked-area', 'stackedColumn'];
+
+  /** The colour mapping works on per-project series and would flatten the period points. */
+  skipsColourMapping(kpiId: string): boolean {
+    return (
+      this.getChartType(kpiId) === 'stacked-area' ||
+      this.isPeriodStackedKpi(kpiId)
+    );
+  }
+
+  isTimeFilterKpi(kpiId: string): boolean {
+    return (
+      this.timeFilterKpis.includes(kpiId) || this.isPeriodStackedKpi(kpiId)
+    );
+  }
 
   // KPI205 data type filter (By Count / By Story Points)
   kpi205DataTypeOptions: any[] = [
@@ -2320,7 +2346,7 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
 
     // kpi225 / kpi228: Sprint / Weekly dropdown. Show the group picked in the dropdown
     // (default: first group, i.e. Sprint) instead of the generic 'Overall' lookup.
-    if (this.timeFilterKpis.includes(kpiId) && trendValueList?.length) {
+    if (this.isTimeFilterKpi(kpiId) && trendValueList?.length) {
       this.kpiTimeFilterOptions[kpiId] = trendValueList.map((item) => ({
         name: item.filter,
         value: item.filter,
@@ -2384,7 +2410,7 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
       if (
         this.getChartType(kpiId) !== 'progressbar' &&
         this.getChartType(kpiId) !== 'card' &&
-        this.getChartType(kpiId) !== 'stacked-area'
+        !this.skipsColourMapping(kpiId)
       ) {
         this.kpiChartData[kpiId] = this.generateColorObj(
           kpiId,
@@ -2966,7 +2992,7 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
       !['kpi161', 'kpi146', 'kpi148', 'kpi169', 'kpi206', 'kpi207'].includes(
         kpiId,
       ) &&
-      this.getChartType(kpiId) !== 'stacked-area'
+      !this.skipsColourMapping(kpiId)
     ) {
       this.kpiChartData[kpiId] = this.generateColorObj(
         kpiId,
@@ -4425,7 +4451,8 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
           kpi.kpiId === 'kpi146' ||
           kpi.kpiId === 'kpi206' ||
           kpi.kpiId === 'kpi207' ||
-          kpi.kpiDetail?.chartType === 'stacked-area')
+          kpi.kpiDetail?.chartType === 'stacked-area' ||
+          this.isPeriodStackedKpi(kpi.kpiId))
       ) {
         if (this.kpiChartData[kpi.kpiId]?.length) {
           return true;
@@ -5386,18 +5413,15 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
     )[0];
     if (enabledKpiObj && Object.keys(enabledKpiObj)?.length != 0) {
       this.kpiTrendsObj[kpiId] = [];
-      if (
-        enabledKpiObj?.kpiDetail?.chartType === 'stacked-area' &&
-        this.timeFilterKpis.includes(kpiId)
-      ) {
+      if (this.isPeriodStackedKpi(kpiId)) {
         // Stacked-area data is a flat list of periods, not per-project series: show the
         // latest period total in the footer (maturity is not defined for these KPIs).
         const node: any = Object.values(this.colorObj || {})[0];
         const totals = (this.kpiChartData[kpiId] || []).map((p) => ({
-          value: Object.values(p?.value || {}).reduce(
-            (sum: number, v: number) => sum + (v || 0),
-            0,
-          ),
+          value: (Array.isArray(p?.value)
+            ? p.value.map((part) => part?.value)
+            : Object.values(p?.value || {})
+          ).reduce((sum: number, v: number) => sum + (Number(v) || 0), 0),
         }));
         if (node && totals.length) {
           const [latest, trend, unit] = this.checkLatestAndTrendValue(
@@ -5407,11 +5431,12 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
           this.kpiTrendsObj[kpiId].push({
             hierarchyName: node.nodeDisplayName,
             hierarchyId: node.nodeId,
-            // money is shown to the cent, not rounded to one decimal
-            value:
-              kpiId === 'kpi231'
-                ? `${totals[totals.length - 1].value.toFixed(2)} ${unit}`
-                : latest,
+            // two decimals like the export, so small amounts (e.g. cost) are not rounded away
+            value: latest
+              ? `${+totals[totals.length - 1].value.toFixed(2)}${
+                  unit ? ' ' + unit : ''
+                }`
+              : latest,
             trend,
             maturity: 'NA',
             kpiUnit: unit,
@@ -6796,7 +6821,11 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
     if (this.kpiChartData[kpiId].some((d: any) => d?.forecasts)) {
       this.applyForecastData(this.kpiChartData[kpiId]);
     }
-    if (this.colorObj && Object.keys(this.colorObj)?.length > 0) {
+    if (
+      this.colorObj &&
+      Object.keys(this.colorObj)?.length > 0 &&
+      !this.skipsColourMapping(kpiId)
+    ) {
       this.kpiChartData[kpiId] = this.generateColorObj(
         kpiId,
         this.kpiChartData[kpiId],
