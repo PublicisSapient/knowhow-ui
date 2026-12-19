@@ -641,12 +641,6 @@
                                   <ng-container
                                     *ngSwitchCase="'grouped_column_plus_line'">
                                     <ng-container *ngIf="checkIfZeroData(kpi)">
-                                      <ng-container
-                                        *ngTemplateOutlet="
-                                          kpiTimeFilterDropdown;
-                                          context: { $implicit: kpi }
-                                        ">
-                                      </ng-container>
                                       <!-- kpi205-specific: Aggregated/Average dropdown for Flow Efficiency.
                                            Aggregated shows bar chart only; Average shows line chart only. -->
                                       @if (kpi.kpiId === 'kpi205') {
@@ -717,11 +711,6 @@
                                         [xCaption]="
                                           kpi.kpiId === 'kpi205'
                                             ? kpi205XCaption
-                                            : timeFilterKpis.includes(kpi.kpiId)
-                                            ? getKpiTimeFilterXCaption(
-                                                kpi.kpiId,
-                                                kpi?.kpiDetail?.xaxisLabel
-                                              )
                                             : this.filterApplyData?.selectedMap?.[
                                                 'date'
                                               ] &&

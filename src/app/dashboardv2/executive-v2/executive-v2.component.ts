@@ -227,11 +227,11 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
 
   // KPIs whose backend returns one group per time granularity
   // ({ filter: 'Sprint' | 'Weekly' | 'Bi-Weekly' | 'Monthly', value: [...] }) and need a
-  // time-filter dropdown. kpi229-kpi232 are the Slingshot Workflow KPIs.
+  // time-filter dropdown. kpi230-kpi232 are stacked-area Slingshot Workflow KPIs: the generic
+  // KPI filter dropdown is not shown for stacked-area charts, so they use this one.
   readonly timeFilterKpis: string[] = [
     'kpi225',
     'kpi228',
-    'kpi229',
     'kpi230',
     'kpi231',
     'kpi232',
@@ -2964,7 +2964,8 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
       Object.keys(this.colorObj)?.length > 0 &&
       !['kpi161', 'kpi146', 'kpi148', 'kpi169', 'kpi206', 'kpi207'].includes(
         kpiId,
-      )
+      ) &&
+      this.getChartType(kpiId) !== 'stacked-area'
     ) {
       this.kpiChartData[kpiId] = this.generateColorObj(
         kpiId,
@@ -4422,7 +4423,8 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
         (kpi.kpiId === 'kpi148' ||
           kpi.kpiId === 'kpi146' ||
           kpi.kpiId === 'kpi206' ||
-          kpi.kpiId === 'kpi207')
+          kpi.kpiId === 'kpi207' ||
+          kpi.kpiDetail?.chartType === 'stacked-area')
       ) {
         if (this.kpiChartData[kpi.kpiId]?.length) {
           return true;

@@ -3639,10 +3639,26 @@ describe('ExecutiveV2Component', () => {
     expect(postJenkinsSpy).toHaveBeenCalled();
   });
 
-  it('should offer the time filter to the Slingshot Workflow KPIs', () => {
-    ['kpi229', 'kpi230', 'kpi231', 'kpi232'].forEach((kpiId) =>
+  it('should offer the time filter to the stacked-area Workflow KPIs only', () => {
+    ['kpi230', 'kpi231', 'kpi232'].forEach((kpiId) =>
       expect(component.timeFilterKpis).toContain(kpiId),
     );
+    // kpi229 is columns + line and uses the generic KPI filter dropdown
+    expect(component.timeFilterKpis).not.toContain('kpi229');
+  });
+
+  it('should treat stacked-area points as data, even when every series is zero', () => {
+    const kpi = { kpiId: 'kpi231', kpiDetail: { chartType: 'stacked-area' } };
+    component.kpiStatusCodeArr['kpi231'] = '200';
+    component.kpiChartData['kpi231'] = [
+      { date: '2026-12-07', value: { 'Workflow A': 0, 'Workflow B': 0 } },
+      { date: '2026-12-14', value: { 'Workflow A': 1.25, 'Workflow B': 0 } },
+    ];
+
+    expect(component.checkIfDataPresent(kpi)).toBeTruthy();
+
+    component.kpiChartData['kpi231'] = [];
+    expect(component.checkIfDataPresent(kpi)).toBeFalsy();
   });
 
   it('should caption the x axis by the selected time filter', () => {
