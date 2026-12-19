@@ -1140,7 +1140,7 @@ describe('ConnectionListComponent', () => {
   it('Should test 10 connections are loaded', () => {
     sharedService.setGlobalConfigData({ repoToolFlag: true });
     let connTobeShown;
-    const totalConnectionList = 14;
+    const totalConnectionList = 15;
     connTobeShown = totalConnectionList - 1;
     expect(component.addEditConnectionFieldsNlabels.length).toEqual(
       connTobeShown,
@@ -1823,6 +1823,36 @@ describe('ConnectionListComponent', () => {
     expect(testConnectionService.testJira).toHaveBeenCalled();
     expect(component.testConnectionMsg).toBe('Valid Connection');
     expect(component.testConnectionValid).toBeTruthy();
+  });
+
+  it('should test a Slingshot connection with its token and show it as valid', () => {
+    component.testingConnection = true;
+    component.addEditConnectionFieldsNlabels = [
+      { connectionType: 'Slingshot', inputFields: ['password'] },
+    ] as any;
+    component.connection['type'] = 'Slingshot';
+    spyOn(testConnectionService, 'testSlingshot').and.returnValue(
+      of({ success: true, data: 200 }),
+    );
+    component.testConnection();
+    expect(testConnectionService.testSlingshot).toHaveBeenCalled();
+    expect(component.testConnectionMsg).toBe('Valid Connection');
+    expect(component.testConnectionValid).toBeTruthy();
+    expect(component.testingConnection).toBeFalse();
+  });
+
+  it('should show a Slingshot connection as invalid when the token is rejected', () => {
+    component.testingConnection = true;
+    component.addEditConnectionFieldsNlabels = [
+      { connectionType: 'Slingshot', inputFields: ['password'] },
+    ] as any;
+    component.connection['type'] = 'Slingshot';
+    spyOn(testConnectionService, 'testSlingshot').and.returnValue(
+      of({ success: false, data: 401 }),
+    );
+    component.testConnection();
+    expect(component.testConnectionMsg).toBe('Connection Invalid');
+    expect(component.testConnectionValid).toBeFalsy();
   });
 
   it('should give unsuccess response while testing for jira', () => {

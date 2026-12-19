@@ -1067,6 +1067,10 @@ describe('AdvancedSettingsComponent', () => {
     expect(spyobj).toBe('');
   });
 
+  it('should list Slingshot under the AI Tool category', () => {
+    expect(component.getToolCategory('Slingshot')).toBe('AI Tool');
+  });
+
   it('should update toggle Details and get success resonse', () => {
     component.selectedProject = { id: 'test' };
     spyOn(httpService, 'editTool').and.returnValue(of({ success: true }));

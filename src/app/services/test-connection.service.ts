@@ -356,4 +356,18 @@ export class TestConnectionService {
       { headers },
     );
   }
+
+  testSlingshot(password): Observable<any> {
+    const postData = {
+      type: 'Slingshot',
+      password,
+    };
+    let headers: HttpHeaders = new HttpHeaders();
+    headers = headers.append('requestArea', 'thirdParty');
+    return this.http.post(
+      environment.baseUrl + '/api/testconnection/slingshot',
+      postData,
+      { headers },
+    );
+  }
 }

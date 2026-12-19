@@ -210,7 +210,7 @@
           <ng-template pTemplate="emptymessage" let-columns>
             <tr>
               <td
-                [attr.colspan]="columns.length + 1"
+                [attr.colspan]="(columns?.length ?? 0) + 1"
                 tabindex="0"
                 aria-label="No Tool configured">
                 No Tool configured
@@ -334,7 +334,7 @@
             <ng-template pTemplate="emptymessage" let-columns>
               <tr>
                 <td
-                  [attr.colspan]="columns.length + 1"
+                  [attr.colspan]="(columns?.length ?? 0) + 1"
                   tabindex="0"
                   aria-label="No Connections found">
                   No Connections found

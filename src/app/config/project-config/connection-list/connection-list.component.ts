@@ -1764,6 +1764,25 @@ export class ConnectionListComponent implements OnInit {
             },
           );
         break;
+      case 'Slingshot':
+        this.testConnectionService.testSlingshot(reqData['password']).subscribe(
+          (next) => {
+            if (next.success && next.data === 200) {
+              this.testConnectionMsg = validConnectionStr;
+              this.testConnectionValid = true;
+            } else {
+              this.testConnectionMsg = invalidConnectionStr;
+              this.testConnectionValid = false;
+            }
+            this.testingConnection = false;
+          },
+          (error) => {
+            this.testConnectionMsg = invalidConnectionStr;
+            this.testConnectionValid = false;
+            this.testingConnection = false;
+          },
+        );
+        break;
       case 'NewRelic':
         this.testConnectionService
           .testNewRelic(

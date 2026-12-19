@@ -2539,4 +2539,43 @@ describe('JiraConfigComponent', () => {
     ]);
     expect(hideSpy).toHaveBeenCalledWith('Repository');
   });
+
+  it('should save the chosen Slingshot workspace as projectId and keep its name for display', () => {
+    const submitData: any = {
+      connectionName: { id: 'ws-1', name: 'Workspace One', giturl: '' },
+      boards: [undefined],
+    };
+
+    (component as any).applySlingshotWorkspace(submitData);
+
+    expect(submitData['projectId']).toBe('ws-1');
+    expect(submitData['projectKey']).toBe('Workspace One');
+    expect(submitData['connectionName']).toBeUndefined();
+    expect(submitData['boards']).toBeUndefined();
+  });
+
+  it('should keep the workspace id and preselect the saved workspace when loading Slingshot workspaces', () => {
+    const control = { setValue: jasmine.createSpy('setValue') };
+    component.toolForm = { get: () => control } as any;
+    spyOn(httpService, 'getSlingshotProjectsUrl').and.returnValue(
+      of({
+        data: [
+          { id: 'ws-1', name: 'One', giturl: 'u1' },
+          { id: 'ws-2', name: 'Two' },
+        ],
+      }),
+    );
+
+    (component as any).fetchProjects('conn-1', 'ws-2');
+
+    expect(component.slingshotProject).toEqual([
+      { id: 'ws-1', name: 'One', giturl: 'u1' },
+      { id: 'ws-2', name: 'Two', giturl: '' },
+    ]);
+    expect(control.setValue).toHaveBeenCalledWith({
+      id: 'ws-2',
+      name: 'Two',
+      giturl: '',
+    });
+  });
 });

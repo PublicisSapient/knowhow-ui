@@ -126,7 +126,7 @@ export class JiraConfigComponent implements OnInit {
   currentFormElement: any;
   branchAndRepoDropdown: any = [];
   branchListItems: any = [];
-  slingshotProject: { name: string; url: string }[] = [];
+  slingshotProject: { id: string; name: string; giturl: string }[] = [];
   filterText: any;
   selected = [1];
   originalConfigTools = [];
@@ -2713,15 +2713,15 @@ export class JiraConfigComponent implements OnInit {
           this.connectionTableCols = [
             {
               field: 'connectionName',
-              header: 'Project Name',
+              header: 'Connection Name',
               class: 'long-text',
             },
           ];
 
           this.configuredToolTableCols = [
             {
-              field: 'connectionName',
-              header: 'Project Name',
+              field: 'projectKey',
+              header: 'Workspace',
               class: 'long-text',
             },
           ];
@@ -2731,13 +2731,13 @@ export class JiraConfigComponent implements OnInit {
             elements: [
               {
                 type: 'dropdown',
-                label: 'Project Name',
+                label: 'Workspace',
                 id: 'connectionName',
                 validators: ['required'],
                 options: 'slingshotProjectDropdown',
                 containerClass: 'p-sm-6',
                 show: true,
-                tooltip: `Project name to access Slingshot data.`,
+                tooltip: `Slingshot workspace to collect data from.`,
               },
             ],
           };
@@ -3049,7 +3049,7 @@ export class JiraConfigComponent implements OnInit {
       }
 
       if (this.urlParam === 'Slingshot') {
-        delete submitData['boards'];
+        this.applySlingshotWorkspace(submitData);
       }
       this.http
         .addTool(this.selectedProject.id, submitData)
@@ -3132,6 +3132,10 @@ export class JiraConfigComponent implements OnInit {
           submitData['team'] = submitData['team'].name;
         }
         delete submitData['boards'];
+      }
+
+      if (this.urlParam === 'Slingshot') {
+        this.applySlingshotWorkspace(submitData);
       }
       this.http
         .editTool(
@@ -3227,6 +3231,10 @@ export class JiraConfigComponent implements OnInit {
         this.selectedConnection = connection;
       }
     });
+
+    if (this.urlParam === 'Slingshot') {
+      this.fetchProjects(tool.connectionId, tool.projectId);
+    }
   }
 
   addNewTool() {
@@ -3784,21 +3792,37 @@ export class JiraConfigComponent implements OnInit {
     );
   }
 
-  // Fetch project list along with URL
-  private fetchProjects(connectionId: string) {
+  // The workspace chosen in the dropdown is saved as the tool's projectId (what the
+  // processor reads); its name is kept in projectKey for display.
+  private applySlingshotWorkspace(submitData: any) {
+    const workspace = submitData['connectionName'];
+    submitData['projectId'] = workspace?.id;
+    submitData['projectKey'] = workspace?.name;
+    delete submitData['connectionName'];
+    delete submitData['boards'];
+  }
+
+  // Fetch the Slingshot workspaces of the connection; when editing, preselect the saved one
+  private fetchProjects(connectionId: string, selectedProjectId?: string) {
     if (!connectionId) {
       return;
     }
     this.http.getSlingshotProjectsUrl(connectionId).subscribe(
       (resp: any) => {
         try {
-          console.log('Projects response:', resp.data);
           this.slingshotProject = resp.data.map(
-            (project: { name: any; giturl: any }) => ({
+            (project: { id: string; name: string; giturl: string }) => ({
+              id: project.id,
               name: project.name || '',
               giturl: project.giturl || '',
             }),
           );
+          if (selectedProjectId) {
+            const selected = this.slingshotProject.find(
+              (project) => project.id === selectedProjectId,
+            );
+            this.toolForm.get('connectionName')?.setValue(selected ?? null);
+          }
         } catch (e) {
           // this.projectList = [];
           this.messenger.add({

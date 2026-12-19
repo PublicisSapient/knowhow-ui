@@ -528,6 +528,7 @@ export class AdvancedSettingsComponent implements OnInit {
         'githubaction',
         'jenkins',
       ],
+      'AI Tool': ['slingshot'],
     };
 
     for (const category in categoryWiseTool) {
