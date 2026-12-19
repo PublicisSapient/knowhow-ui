@@ -399,7 +399,8 @@ export class StackedAreaChartComponent
           .select(this.elem)
           .append('div')
           .attr('class', 'series-legend-container p-d-flex p-flex-wrap')
-          .style('margin', '4px 0 6px 62px')
+          .style('margin', '0 0 6px 0')
+          .style('justify-content', 'flex-start')
       : svg
           .append('foreignObject')
           .attr('width', width)
@@ -464,7 +465,8 @@ export class StackedAreaChartComponent
       .select(this.elem)
       .append('div')
       .attr('class', 'period-legend-container')
-      .style('margin', '0 0 6px 62px')
+      .style('margin', '0 0 6px 0')
+      .style('text-align', 'left')
       .style('font-size', '14px');
     const table = container
       .append('table')
@@ -477,7 +479,8 @@ export class StackedAreaChartComponent
       .text('Show X-Axis Legend')
       .style('cursor', 'pointer')
       .style('padding', '0')
-      .style('margin-bottom', '6px')
+      .style('display', 'block')
+      .style('margin', '0 0 6px 0')
       .style('background', 'none')
       .style('border', 'none')
       .style('color', '#0b4bc8')
