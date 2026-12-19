@@ -5386,7 +5386,38 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
     )[0];
     if (enabledKpiObj && Object.keys(enabledKpiObj)?.length != 0) {
       this.kpiTrendsObj[kpiId] = [];
-      if (kpiId != 'kpi17') {
+      if (
+        enabledKpiObj?.kpiDetail?.chartType === 'stacked-area' &&
+        this.timeFilterKpis.includes(kpiId)
+      ) {
+        // Stacked-area data is a flat list of periods, not per-project series: show the
+        // latest period total in the footer (maturity is not defined for these KPIs).
+        const node: any = Object.values(this.colorObj || {})[0];
+        const totals = (this.kpiChartData[kpiId] || []).map((p) => ({
+          value: Object.values(p?.value || {}).reduce(
+            (sum: number, v: number) => sum + (v || 0),
+            0,
+          ),
+        }));
+        if (node && totals.length) {
+          const [latest, trend, unit] = this.checkLatestAndTrendValue(
+            enabledKpiObj,
+            { value: totals },
+          );
+          this.kpiTrendsObj[kpiId].push({
+            hierarchyName: node.nodeDisplayName,
+            hierarchyId: node.nodeId,
+            // money is shown to the cent, not rounded to one decimal
+            value:
+              kpiId === 'kpi231'
+                ? `${totals[totals.length - 1].value.toFixed(2)} ${unit}`
+                : latest,
+            trend,
+            maturity: 'NA',
+            kpiUnit: unit,
+          });
+        }
+      } else if (kpiId != 'kpi17') {
         for (let i = 0; i < this.kpiChartData[kpiId]?.length; i++) {
           if (this.kpiChartData[kpiId][i]?.value?.length > 0) {
             let trendObj = {};

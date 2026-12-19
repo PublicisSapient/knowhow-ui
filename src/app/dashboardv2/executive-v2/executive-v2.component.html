@@ -1149,6 +1149,9 @@
                                       <div class="stacked-area-chart">
                                         <app-stacked-area-chart
                                           [kpiId]="kpi?.kpiId"
+                                          [indexAxis]="
+                                            timeFilterKpis.includes(kpi.kpiId)
+                                          "
                                           [xCaption]="
                                             timeFilterKpis.includes(kpi.kpiId)
                                               ? getKpiTimeFilterXCaption(
@@ -1160,7 +1163,8 @@
                                                 'Time'
                                           "
                                           [yCaption]="
-                                            kpi?.kpiDetail?.yaxisLabel || 'Count'
+                                            kpi?.kpiDetail?.yaxisLabel ||
+                                            'Count'
                                           "
                                           [data]="
                                             kpiChartData[kpi?.kpiId]
@@ -1663,12 +1667,15 @@
                   <ng-template #kpiTimeFilterDropdown let-kpi>
                     @if (timeFilterKpis.includes(kpi.kpiId) &&
                     kpiTimeFilterOptions[kpi.kpiId]?.length > 1) {
-                    <div class="p-d-flex p-jc-start kpi-select-button-container">
+                    <div
+                      class="p-d-flex p-jc-start kpi-select-button-container">
                       <p-dropdown
                         [options]="kpiTimeFilterOptions[kpi.kpiId]"
                         [ngModel]="kpiTimeFilterSelected[kpi.kpiId]"
                         optionLabel="name"
-                        (onChange)="onSelectKpiTimeFilter(kpi.kpiId, $event.value)"
+                        (onChange)="
+                          onSelectKpiTimeFilter(kpi.kpiId, $event.value)
+                        "
                         placeholder="Select Time Filter"
                         [style]="{ width: '200px' }" />
                     </div>

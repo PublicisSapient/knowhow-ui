@@ -27,6 +27,7 @@ export class StackedAreaChartComponent
   @Input() activeTab?: number = 0;
   @Input() xCaption = 'Time';
   @Input() yCaption = 'Count';
+  @Input() indexAxis = false;
   private instanceId = `stacked-area-${instanceCounter++}`;
 
   elemObserver = new ResizeObserver(() => {
@@ -68,6 +69,8 @@ export class StackedAreaChartComponent
       event.stopPropagation();
     });
     d3.select(this.elem).select('svg').remove();
+    d3.select(this.elem).select('.period-legend-container').remove();
+    d3.select(this.elem).select('.series-legend-container').remove();
     const kpiId = this.kpiId;
     let keys = [];
     if (this.data[0]) {
@@ -137,7 +140,9 @@ export class StackedAreaChartComponent
     });
 
     // set the dimensions and margins of the graph
-    const margin = { top: 20, right: 20, bottom: 150, left: 50 };
+    const margin = this.indexAxis
+      ? { top: 10, right: 20, bottom: 55, left: 62 }
+      : { top: 20, right: 20, bottom: 150, left: 50 };
     const width = this.elem?.offsetWidth ? this.elem.offsetWidth - 70 : 0;
     const height = 228;
 
@@ -196,18 +201,22 @@ export class StackedAreaChartComponent
         }),
       )
       .range([0, width]);
-    // Tick at the period starts present in the data (e.g. "14 Dec"), thinned so labels never overlap
-    const formatTick = d3.utcFormat('%d %b');
+    // indexAxis: label the periods 1..N like the line charts (full names are in the X-Axis Legend);
+    // otherwise keep the original time ticks used by the other stacked-area KPIs.
+    const periodDates = data.map((d) => new Date(d.date));
     const buildAxis = () => {
+      if (!this.indexAxis) {
+        return d3.axisBottom(x).ticks(5);
+      }
       const [from, to] = x.domain();
-      const inView = data
-        .map((d) => new Date(d.date))
-        .filter((d) => d >= from && d <= to);
-      const step = Math.max(1, Math.ceil((inView.length * 50) / (width || 1)));
+      const inView = periodDates.filter((d) => d >= from && d <= to);
+      const step = Math.max(1, Math.ceil((inView.length * 28) / (width || 1)));
       return d3
         .axisBottom(x)
         .tickValues(inView.filter((_, i) => i % step === 0))
-        .tickFormat(formatTick);
+        .tickFormat((d: Date) =>
+          String(periodDates.findIndex((p) => +p === +d) + 1),
+        );
     };
     const xAxis = svg
       .append('g')
@@ -228,7 +237,7 @@ export class StackedAreaChartComponent
       .attr('text-anchor', 'middle')
       .attr('transform', `rotate(-90)`)
       .attr('x', -height / 2)
-      .attr('y', -30) // Adjust this value to move label further left/right
+      .attr('y', this.indexAxis ? -48 : -30) // Adjust this value to move label further left/right
       .text(this.yCaption || 'Count');
 
     // Add Y axis
@@ -384,15 +393,22 @@ export class StackedAreaChartComponent
     //////////
 
     // Add one dot in the legend for each name.
-    const foreignObject = svg
-      .append('foreignObject')
-      .attr('width', width)
-      .attr('height', 90)
-      .style('overflow-y', 'auto')
-      .attr('transform', `translate(0,${height + 60})`)
-      .append('xhtml:div')
-      .attr('id', 'legend-container')
-      .attr('class', 'p-d-flex p-flex-wrap h-100');
+    // indexAxis mode: plain HTML below the chart so it takes only the height it needs
+    const foreignObject = this.indexAxis
+      ? d3
+          .select(this.elem)
+          .append('div')
+          .attr('class', 'series-legend-container p-d-flex p-flex-wrap')
+          .style('margin', '4px 0 6px 62px')
+      : svg
+          .append('foreignObject')
+          .attr('width', width)
+          .attr('height', 90)
+          .style('overflow-y', 'auto')
+          .attr('transform', `translate(0,${height + 60})`)
+          .append('xhtml:div')
+          .attr('id', 'legend-container')
+          .attr('class', 'p-d-flex p-flex-wrap h-100');
 
     keys.forEach((x) => {
       foreignObject
@@ -411,6 +427,10 @@ export class StackedAreaChartComponent
           noHighlight(event, x);
         });
     });
+
+    if (this.indexAxis) {
+      this.renderPeriodLegend(data);
+    }
 
     // const size = 20
     // svg.selectAll("myrect")
@@ -436,6 +456,58 @@ export class StackedAreaChartComponent
     //   .style("alignment-baseline", "middle")
     //   .on("mouseover", highlight)
     //   .on("mouseleave", noHighlight)
+  }
+
+  /** "Show X-Axis Legend" toggle listing what each numbered period on the x-axis is */
+  renderPeriodLegend(data: any[]) {
+    const container = d3
+      .select(this.elem)
+      .append('div')
+      .attr('class', 'period-legend-container')
+      .style('margin', '0 0 6px 62px')
+      .style('font-size', '14px');
+    const table = container
+      .append('table')
+      .style('display', 'none')
+      .style('width', '100%')
+      .style('border', '1px solid #ddd')
+      .style('border-collapse', 'collapse');
+    const button = container
+      .insert('button', 'table')
+      .text('Show X-Axis Legend')
+      .style('cursor', 'pointer')
+      .style('padding', '0')
+      .style('margin-bottom', '6px')
+      .style('background', 'none')
+      .style('border', 'none')
+      .style('color', '#0b4bc8')
+      .style('text-decoration', 'underline')
+      .style('text-underline-offset', '5px')
+      .on('click', () => {
+        const hidden = table.style('display') === 'none';
+        table.style('display', hidden ? 'table' : 'none');
+        button.text(hidden ? 'Hide X-Axis Legend' : 'Show X-Axis Legend');
+      });
+    const head = table.append('tr');
+    ['X-Axis', 'Legend'].forEach((h) =>
+      head
+        .append('th')
+        .text(h)
+        .style('text-align', 'left')
+        .style('padding', '6px 10px')
+        .style('background', '#f0f0f0'),
+    );
+    data.forEach((d, i) => {
+      const row = table.append('tr');
+      row
+        .append('td')
+        .text(i + 1)
+        .style('padding', '4px 10px');
+      row
+        .append('td')
+        .text(d.sSprintName || d.date)
+        .style('padding', '4px 10px');
+    });
   }
 
   /** Tooltip text: series name, date, its value and its percentage of the stack */
