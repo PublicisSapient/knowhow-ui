@@ -399,7 +399,7 @@ export class StackedAreaChartComponent
           .select(this.elem)
           .append('div')
           .attr('class', 'series-legend-container p-d-flex p-flex-wrap')
-          .style('margin', '0 0 6px 0')
+          .style('margin', '0 0 14px 0')
           .style('justify-content', 'flex-start')
       : svg
           .append('foreignObject')
