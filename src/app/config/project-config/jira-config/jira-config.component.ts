@@ -127,6 +127,11 @@ export class JiraConfigComponent implements OnInit {
   branchAndRepoDropdown: any = [];
   branchListItems: any = [];
   slingshotProject: { id: string; name: string; giturl: string }[] = [];
+  private slingshotOptionsCache: {
+    projects: any[];
+    tools: any[];
+    result: any[];
+  };
   filterText: any;
   selected = [1];
   originalConfigTools = [];
@@ -2738,6 +2743,7 @@ export class JiraConfigComponent implements OnInit {
                 containerClass: 'p-sm-6',
                 show: true,
                 tooltip: `Slingshot workspace to collect data from.`,
+                changeHandler: () => true,
               },
             ],
           };
@@ -3134,9 +3140,6 @@ export class JiraConfigComponent implements OnInit {
         delete submitData['boards'];
       }
 
-      if (this.urlParam === 'Slingshot') {
-        this.applySlingshotWorkspace(submitData);
-      }
       this.http
         .editTool(
           this.selectedProject.id,
@@ -3231,10 +3234,6 @@ export class JiraConfigComponent implements OnInit {
         this.selectedConnection = connection;
       }
     });
-
-    if (this.urlParam === 'Slingshot') {
-      this.fetchProjects(tool.connectionId, tool.projectId);
-    }
   }
 
   addNewTool() {
@@ -3792,6 +3791,26 @@ export class JiraConfigComponent implements OnInit {
     );
   }
 
+  // Workspaces not yet configured for this project, so a saved one is not offered again.
+  // Cached on the two source arrays, which are replaced on every add / delete.
+  get availableSlingshotProjects() {
+    const cache = this.slingshotOptionsCache;
+    if (
+      cache?.projects === this.slingshotProject &&
+      cache?.tools === this.configuredTools
+    ) {
+      return cache.result;
+    }
+    const used = new Set((this.configuredTools || []).map((t) => t.projectId));
+    const result = this.slingshotProject.filter((p) => !used.has(p.id));
+    this.slingshotOptionsCache = {
+      projects: this.slingshotProject,
+      tools: this.configuredTools,
+      result,
+    };
+    return result;
+  }
+
   // The workspace chosen in the dropdown is saved as the tool's projectId (what the
   // processor reads); its name is kept in projectKey for display.
   private applySlingshotWorkspace(submitData: any) {
@@ -3802,8 +3821,8 @@ export class JiraConfigComponent implements OnInit {
     delete submitData['boards'];
   }
 
-  // Fetch the Slingshot workspaces of the connection; when editing, preselect the saved one
-  private fetchProjects(connectionId: string, selectedProjectId?: string) {
+  // Fetch the Slingshot workspaces of the selected connection
+  private fetchProjects(connectionId: string) {
     if (!connectionId) {
       return;
     }
@@ -3817,12 +3836,6 @@ export class JiraConfigComponent implements OnInit {
               giturl: project.giturl || '',
             }),
           );
-          if (selectedProjectId) {
-            const selected = this.slingshotProject.find(
-              (project) => project.id === selectedProjectId,
-            );
-            this.toolForm.get('connectionName')?.setValue(selected ?? null);
-          }
         } catch (e) {
           // this.projectList = [];
           this.messenger.add({

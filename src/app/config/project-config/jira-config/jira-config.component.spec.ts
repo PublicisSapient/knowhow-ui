@@ -2554,9 +2554,26 @@ describe('JiraConfigComponent', () => {
     expect(submitData['boards']).toBeUndefined();
   });
 
-  it('should keep the workspace id and preselect the saved workspace when loading Slingshot workspaces', () => {
-    const control = { setValue: jasmine.createSpy('setValue') };
-    component.toolForm = { get: () => control } as any;
+  it('should not offer a Slingshot workspace that is already configured', () => {
+    component.slingshotProject = [
+      { id: 'ws-1', name: 'One', giturl: '' },
+      { id: 'ws-2', name: 'Two', giturl: '' },
+    ];
+    component.configuredTools = [{ projectId: 'ws-1' }];
+
+    const options = component.availableSlingshotProjects;
+
+    expect(options.map((p) => p.id)).toEqual(['ws-2']);
+    expect(component.availableSlingshotProjects).toBe(options);
+
+    component.configuredTools = [];
+    expect(component.availableSlingshotProjects.map((p) => p.id)).toEqual([
+      'ws-1',
+      'ws-2',
+    ]);
+  });
+
+  it('should keep the workspace id when loading Slingshot workspaces', () => {
     spyOn(httpService, 'getSlingshotProjectsUrl').and.returnValue(
       of({
         data: [
@@ -2566,16 +2583,11 @@ describe('JiraConfigComponent', () => {
       }),
     );
 
-    (component as any).fetchProjects('conn-1', 'ws-2');
+    (component as any).fetchProjects('conn-1');
 
     expect(component.slingshotProject).toEqual([
       { id: 'ws-1', name: 'One', giturl: 'u1' },
       { id: 'ws-2', name: 'Two', giturl: '' },
     ]);
-    expect(control.setValue).toHaveBeenCalledWith({
-      id: 'ws-2',
-      name: 'Two',
-      giturl: '',
-    });
   });
 });

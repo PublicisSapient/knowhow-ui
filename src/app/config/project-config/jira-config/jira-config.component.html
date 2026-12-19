@@ -106,8 +106,7 @@
                   formTitle?.toLowerCase() == 'jiratest' ||
                   formTitle?.toLowerCase() == 'azure boards' ||
                   formTitle?.toLowerCase() == 'zephyr' ||
-                  formTitle?.toLowerCase() == 'rally' ||
-                  formTitle?.toLowerCase() == 'slingshot'
+                  formTitle?.toLowerCase() == 'rally'
                 ">
                 Edit
               </th>
@@ -119,8 +118,7 @@
                   formTitle?.toLowerCase() !== 'jiratest' &&
                   formTitle?.toLowerCase() !== 'azure boards' &&
                   formTitle?.toLowerCase() !== 'zephyr' &&
-                  formTitle?.toLowerCase() !== 'rally' &&
-                  formTitle?.toLowerCase() !== 'slingshot'
+                  formTitle?.toLowerCase() !== 'rally'
                 ">
                 Delete
               </th>
@@ -171,8 +169,7 @@
                   formTitle?.toLowerCase() == 'rally' ||
                   formTitle?.toLowerCase() == 'jiratest' ||
                   formTitle?.toLowerCase() == 'azure boards' ||
-                  formTitle?.toLowerCase() == 'zephyr' ||
-                  formTitle?.toLowerCase() == 'slingshot'
+                  formTitle?.toLowerCase() == 'zephyr'
                 ">
                 <div
                   class="action-btns p-d-flex p-justify-center"
@@ -191,8 +188,7 @@
                   formTitle?.toLowerCase() !== 'rally' &&
                   formTitle?.toLowerCase() !== 'jiratest' &&
                   formTitle?.toLowerCase() !== 'azure boards' &&
-                  formTitle?.toLowerCase() !== 'zephyr' &&
-                  formTitle?.toLowerCase() !== 'slingshot'
+                  formTitle?.toLowerCase() !== 'zephyr'
                 ">
                 <div
                   class="action-btns p-d-flex p-justify-center"
@@ -685,7 +681,7 @@
                             <ng-container *ngIf="form_elem.id === 'connectionName'">
                               <p-dropdown
                                 id="{{ form_elem.id }}"
-                                [options]="slingshotProject"
+                                [options]="availableSlingshotProjects"
                                 [autoDisplayFirst]="false"
                                 formControlName="{{ form_elem.id }}"
                                 (onChange)="form_elem.changeHandler($event.value)"
