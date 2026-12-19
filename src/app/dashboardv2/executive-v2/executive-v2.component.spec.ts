@@ -3643,8 +3643,10 @@ describe('ExecutiveV2Component', () => {
     ['kpi230', 'kpi231', 'kpi232'].forEach((kpiId) =>
       expect(component.timeFilterKpis).toContain(kpiId),
     );
-    // kpi229 is columns + line and uses the generic KPI filter dropdown
+    // kpi229 (Workflow Runs) and kpi233 (Workflow Success Rate) are line charts and use
+    // the generic KPI filter dropdown, so they must not get a second one
     expect(component.timeFilterKpis).not.toContain('kpi229');
+    expect(component.timeFilterKpis).not.toContain('kpi233');
   });
 
   it('should treat stacked-area points as data, even when every series is zero', () => {
@@ -3663,8 +3665,8 @@ describe('ExecutiveV2Component', () => {
 
   it('should caption the x axis by the selected time filter', () => {
     const caption = (filter) => {
-      component.kpiTimeFilterSelected['kpi229'] = { value: filter };
-      return component.getKpiTimeFilterXCaption('kpi229', 'Sprints');
+      component.kpiTimeFilterSelected['kpi230'] = { value: filter };
+      return component.getKpiTimeFilterXCaption('kpi230', 'Sprints');
     };
 
     expect(caption('Weekly')).toBe('Weeks');
