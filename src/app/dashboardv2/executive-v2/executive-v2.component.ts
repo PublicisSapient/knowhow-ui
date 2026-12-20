@@ -5421,8 +5421,10 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
       this.kpiTrendsObj[kpiId] = [];
       if (this.isPeriodStackedKpi(kpiId)) {
         // Stacked-area data is a flat list of periods, not per-project series: show the
-        // latest period total in the footer (maturity is not defined for these KPIs).
+        // latest period total in the footer; the API puts the maturity on the periods.
         const node: any = Object.values(this.colorObj || {})[0];
+        const periods = this.kpiChartData[kpiId] || [];
+        const lastPeriod = periods[periods.length - 1];
         const totals = (this.kpiChartData[kpiId] || []).map((p) => ({
           value: (Array.isArray(p?.value)
             ? p.value.map((part) => part?.value)
@@ -5444,7 +5446,8 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
                 }`
               : latest,
             trend,
-            maturity: 'NA',
+            maturity: this.checkMaturity(lastPeriod),
+            maturityValue: lastPeriod?.maturityValue,
             kpiUnit: unit,
           });
         }
@@ -6840,8 +6843,20 @@ export class ExecutiveV2Component implements OnInit, OnDestroy {
     this.createTrendsData(kpiId);
   }
 
+  /** The Weekly / Bi-Weekly / Monthly option picked in the card's own dropdown, if it has one. */
+  private selectedPeriodFilter(kpiId: string): string {
+    const picked =
+      this.kpiTimeFilterSelected[kpiId]?.value ??
+      this.kpiSelectedFilterObj[kpiId]?.filter1?.[0];
+    return ['Weekly', 'Bi-Weekly', 'Monthly'].includes(picked) ? picked : '';
+  }
+
+  hasPeriodFilter(kpiId: string): boolean {
+    return !!this.selectedPeriodFilter(kpiId);
+  }
+
   getKpiTimeFilterXCaption(kpiId: string, defaultCaption: string): string {
-    const selected = this.kpiTimeFilterSelected[kpiId]?.value;
+    const selected = this.selectedPeriodFilter(kpiId);
     if (selected === 'Weekly') {
       return 'Weeks';
     }

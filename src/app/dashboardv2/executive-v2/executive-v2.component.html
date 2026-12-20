@@ -418,7 +418,8 @@
                                                     ifKpiExist('kpi204')
                                                   ]?.labelXAxis
                                                 : ''
-                                              : isTimeFilterKpi(kpi.kpiId)
+                                              : isTimeFilterKpi(kpi.kpiId) ||
+                                                hasPeriodFilter(kpi.kpiId)
                                               ? getKpiTimeFilterXCaption(
                                                   kpi.kpiId,
                                                   kpi?.kpiDetail?.xaxisLabel

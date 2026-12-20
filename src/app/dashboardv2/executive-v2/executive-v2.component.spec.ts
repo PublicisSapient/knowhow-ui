@@ -3641,7 +3641,7 @@ describe('ExecutiveV2Component', () => {
 
   it('should offer the period filter only to stacked-area KPIs with a dropdown filter', () => {
     component.updatedConfigGlobalData = [
-      // period stacked KPI (e.g. Tokens per Run): chart type + dropdown filter in kpi_master
+      // period stacked KPI (e.g. Tokens Per Run): chart type + dropdown filter in kpi_master
       {
         kpiId: 'kpi230',
         kpiDetail: { chartType: 'stacked-area', kpiFilter: 'dropDown' },
@@ -3739,6 +3739,43 @@ describe('ExecutiveV2Component', () => {
 
     expect(component.kpiTrendsObj['kpi234'][0].value).toBe('7 Runs');
     expect(component.kpiTrendsObj['kpi234'][0].hierarchyName).toBe('P');
+    // no maturity on the periods: NA
+    expect(component.kpiTrendsObj['kpi234'][0].maturity).toBe('NA');
+  });
+  it('should show the maturity the API put on the periods of a stacked KPI', () => {
+    spyOn(component, 'isPeriodStackedKpi').and.returnValue(true);
+    spyOn(component, 'getTableData');
+    component.updatedConfigGlobalData = [
+      { kpiId: 'kpi234', kpiDetail: { kpiUnit: 'Runs' } },
+    ] as any;
+    component.colorObj = {
+      p1: { nodeName: 'P', nodeDisplayName: 'P', nodeId: 'p1', color: '#000' },
+    } as any;
+    component.kpiChartData['kpi234'] = [
+      { value: { A: 1 }, maturity: '3', maturityValue: '12.5' },
+      { value: { A: 4 }, maturity: '3', maturityValue: '12.5' },
+    ];
+
+    component.createTrendsData('kpi234');
+
+    expect(component.kpiTrendsObj['kpi234'][0].maturity).toBe('M3');
+    expect(component.kpiTrendsObj['kpi234'][0].maturityValue).toBe('12.5');
+  });
+  it('should name the x axis after the Weekly / Bi-Weekly / Monthly option of the card dropdown', () => {
+    component.kpiSelectedFilterObj['kpi229'] = { filter1: ['Monthly'] };
+    expect(component.hasPeriodFilter('kpi229')).toBeTrue();
+    expect(component.getKpiTimeFilterXCaption('kpi229', 'Weeks')).toBe(
+      'Months',
+    );
+
+    component.kpiSelectedFilterObj['kpi229'] = { filter1: ['Bi-Weekly'] };
+    expect(component.getKpiTimeFilterXCaption('kpi229', 'Weeks')).toBe(
+      'Bi-Weeks',
+    );
+
+    component.kpiSelectedFilterObj['kpi229'] = { filter1: ['Overall'] };
+    expect(component.hasPeriodFilter('kpi229')).toBeFalse();
+    expect(component.getKpiTimeFilterXCaption('kpi229', 'Weeks')).toBe('Weeks');
   });
   it('should treat stacked-area points as data, even when every series is zero', () => {
     const kpi = { kpiId: 'kpi231', kpiDetail: { chartType: 'stacked-area' } };
