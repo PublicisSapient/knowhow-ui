@@ -85,6 +85,31 @@ export class ReportKpiCardComponent {
   }
 
   /**
+   * A stacked KPI with one group per period (stacked chart type plus a dropdown filter in
+   * kpi_master). The dashboard draws these with numbered periods, so the report does too.
+   */
+  isPeriodStacked(): boolean {
+    return (
+      ['stacked-area', 'stacked-column'].includes(this.kpiData?.chartType) &&
+      this.kpiData?.kpiFilter?.toLowerCase() === 'dropdown'
+    );
+  }
+
+  /**
+   * X-axis caption of a stacked chart: the Weekly / Bi-Weekly / Monthly choice made on the card
+   * (Weeks, Bi-Weeks, Months), otherwise the KPI's own label, otherwise 'Time'.
+   */
+  stackedXCaption(): string {
+    const period = this.kpiSelectedFilterObj?.filter1?.[0];
+    const caption = {
+      Weekly: 'Weeks',
+      'Bi-Weekly': 'Bi-Weeks',
+      Monthly: 'Months',
+    }[period];
+    return caption || this.kpiData?.xAxis || 'Time';
+  }
+
+  /**
    * Sorts the trend colors based on the hierarchy IDs from the kpiTrendsObj.
    * Updates the trendColors and colors properties of the class instance.
    *

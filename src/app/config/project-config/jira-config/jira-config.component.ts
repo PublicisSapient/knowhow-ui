@@ -3834,6 +3834,15 @@ export class JiraConfigComponent implements OnInit {
     }
     this.http.getSlingshotProjectsUrl(connectionId).subscribe(
       (resp: any) => {
+        if (!Array.isArray(resp?.data)) {
+          // no workspaces, or the token of the connection cannot be read: show what the server says
+          this.slingshotProject = [];
+          this.messenger.add({
+            severity: 'error',
+            summary: resp?.message || 'No Slingshot workspaces found',
+          });
+          return;
+        }
         try {
           this.slingshotProject = resp.data.map(
             (project: { id: string; name: string; giturl: string }) => ({

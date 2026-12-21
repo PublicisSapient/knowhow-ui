@@ -2592,6 +2592,27 @@ describe('JiraConfigComponent', () => {
     ]);
   });
 
+  it('should show the server message when the connection returns no Slingshot workspaces', () => {
+    spyOn(httpService, 'getSlingshotProjectsUrl').and.returnValue(
+      of({
+        success: false,
+        message: 'No Slingshot workspaces found',
+        data: null,
+      }),
+    );
+    const messenger = (component as any).messenger;
+    spyOn(messenger, 'add');
+    component.slingshotProject = [{ id: 'old', name: 'Old', giturl: '' }];
+
+    (component as any).fetchProjects('conn-1');
+
+    expect(component.slingshotProject).toEqual([]);
+    expect(messenger.add).toHaveBeenCalledWith({
+      severity: 'error',
+      summary: 'No Slingshot workspaces found',
+    });
+  });
+
   it('should keep the workspace id when loading Slingshot workspaces', () => {
     spyOn(httpService, 'getSlingshotProjectsUrl').and.returnValue(
       of({

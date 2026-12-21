@@ -368,6 +368,10 @@
               <app-stacked-area-chart
                 [kpiId]="kpiData?.kpiId"
                 [columns]="true"
+                [indexAxis]="isPeriodStacked()"
+                [thresholdValue]="kpiData?.kpiThresholdObj"
+                [xCaption]="stackedXCaption()"
+                [yCaption]="kpiData?.yaxisLabel || 'Count'"
                 [data]="currentChartData"></app-stacked-area-chart>
             </ng-container>
           </ng-container>
@@ -375,6 +379,10 @@
             <ng-container>
               <app-stacked-area-chart
                 [kpiId]="kpiData?.kpiId"
+                [indexAxis]="isPeriodStacked()"
+                [thresholdValue]="kpiData?.kpiThresholdObj"
+                [xCaption]="stackedXCaption()"
+                [yCaption]="kpiData?.yaxisLabel || 'Count'"
                 [data]="currentChartData"></app-stacked-area-chart>
             </ng-container>
           </ng-container>

@@ -1370,6 +1370,7 @@ export class KpiCardV2Component implements OnInit, OnChanges {
       filterApplyData: this.filterApplyData,
       kpiSelectedFilterObj: this.kpiSelectedFilterObj[this.kpiData?.kpiId],
       yAxis: this.yAxis,
+      yaxisLabel: this.kpiData.kpiDetail.yaxisLabel,
       xAxis:
         this.kpiData.kpiId === 'kpi204'
           ? this.xCaption

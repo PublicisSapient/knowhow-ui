@@ -23,6 +23,46 @@ describe('ReportKpiCardComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  describe('isPeriodStacked', () => {
+    it('is true for a stacked chart with a dropdown filter only', () => {
+      component.kpiData = { chartType: 'stacked-area', kpiFilter: 'dropDown' };
+      expect(component.isPeriodStacked()).toBe(true);
+      component.kpiData = {
+        chartType: 'stacked-column',
+        kpiFilter: 'dropDown',
+      };
+      expect(component.isPeriodStacked()).toBe(true);
+      component.kpiData = {
+        chartType: 'stacked-area',
+        kpiFilter: 'multiSelect',
+      };
+      expect(component.isPeriodStacked()).toBe(false);
+      component.kpiData = { chartType: 'line', kpiFilter: 'dropDown' };
+      expect(component.isPeriodStacked()).toBe(false);
+    });
+  });
+
+  describe('stackedXCaption', () => {
+    it('follows the Weekly, Bi-Weekly or Monthly choice made on the card', () => {
+      component.kpiData = { xAxis: 'Time' };
+      component.kpiSelectedFilterObj = { filter1: ['Weekly'] };
+      expect(component.stackedXCaption()).toBe('Weeks');
+      component.kpiSelectedFilterObj = { filter1: ['Bi-Weekly'] };
+      expect(component.stackedXCaption()).toBe('Bi-Weeks');
+      component.kpiSelectedFilterObj = { filter1: ['Monthly'] };
+      expect(component.stackedXCaption()).toBe('Months');
+    });
+
+    it('falls back to the KPI label, then to Time', () => {
+      component.kpiSelectedFilterObj = { filter1: ['Overall'] };
+      component.kpiData = { xAxis: 'Sprints' };
+      expect(component.stackedXCaption()).toBe('Sprints');
+      component.kpiData = {};
+      component.kpiSelectedFilterObj = undefined;
+      expect(component.stackedXCaption()).toBe('Time');
+    });
+  });
+
   describe('ReportKpiCardComponent.ngOnChanges() ngOnChanges method', () => {
     describe('Happy paths', () => {
       it('should set default chartType to "old-table" if chartType is not provided', () => {
